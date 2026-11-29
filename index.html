@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Spin Gladiators Panel</title>
 <style>
 :root{color-scheme:light;
@@ -49,7 +49,7 @@ header h1 small{display:block;font-size:12px;font-weight:500;color:var(--tx3)}
 .btn{border:1px solid var(--line);background:var(--surface);color:var(--tx);border-radius:9px;padding:6px 12px;font:inherit;cursor:pointer}
 main{max-width:1180px;margin:0 auto;padding:16px;display:grid;gap:14px}
 .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
-.tiles{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.tiles{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(128px,1fr))}
 .tile,.card{background:var(--surface);border:1px solid var(--line);border-radius:14px}
 .tile{padding:12px 14px}
 .tile b{display:block;font-size:26px;font-variant-numeric:tabular-nums;line-height:1.15}
@@ -122,6 +122,102 @@ header h1 small{font-family:"Barlow Condensed",sans-serif;font-weight:600;font-s
 svg text{fill:#b99a6a;font-family:"Barlow Condensed",sans-serif;font-weight:600;font-size:12px}
 #tip{background:#2a1708;color:#fff1d6;border:1.5px solid var(--g2)}
 .plogo{height:62px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.6))}
+
+/* ===== 1.0.9: mod seçici + Basit (TV) ekran ===== */
+.modeseg button{min-width:76px}
+.livestrip{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;border-radius:12px;border:1.5px solid #3f8a52;background:linear-gradient(rgba(20,40,22,.9),rgba(10,22,12,.95));font-size:15px}
+.livestrip b{font-family:"Lilita One",Impact,sans-serif;font-weight:400;font-size:22px;color:#c8ffd6}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#43d18a;box-shadow:0 0 0 0 rgba(67,209,138,.7);animation:pulse 1.8s infinite;flex:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(67,209,138,.65)}70%{box-shadow:0 0 0 10px rgba(67,209,138,0)}100%{box-shadow:0 0 0 0 rgba(67,209,138,0)}}
+.dot.off{background:#ff6a5a;animation:none}
+.score{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.sc{padding:10px 12px;border-radius:10px;background:rgba(0,0,0,.28);border:1px solid rgba(214,170,100,.22)}
+.sc span{display:block;color:var(--tx2);font-size:12.5px;text-transform:uppercase;letter-spacing:.6px}
+.sc b{display:block;font-family:"Lilita One",Impact,sans-serif;font-weight:400;font-size:26px;line-height:1.15;color:#fff6e0}
+.sc em{display:block;font-style:normal;font-size:12.5px;color:var(--tx3)}
+.sc.good{border-color:#43d18a;box-shadow:inset 3px 0 0 #43d18a}.sc.mid{border-color:#ffc23a;box-shadow:inset 3px 0 0 #ffc23a}.sc.bad{border-color:#ff6a5a;box-shadow:inset 3px 0 0 #ff6a5a}.sc.na{opacity:.75}
+.sc i{font-style:normal;font-weight:700;font-size:12px;padding:1px 6px;border-radius:5px;margin-left:4px;vertical-align:2px}
+.sc.good i{background:#43d18a;color:#08210f}.sc.mid i{background:#ffc23a;color:#2a1a02}.sc.bad i{background:#ff6a5a;color:#2a0805}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:10px}
+.kv div{padding:8px 10px;border-radius:9px;background:rgba(0,0,0,.25)}
+.kv span{display:block;font-size:12px;color:var(--tx3);text-transform:uppercase;letter-spacing:.5px}
+.kv b{font-family:"Lilita One",Impact,sans-serif;font-weight:400;font-size:22px;color:#fff6e0}
+
+body.tvm header{display:none}
+.tv{max-width:none;min-height:100vh;min-height:100dvh;padding:clamp(10px,1.4vw,26px);display:grid;gap:clamp(10px,1.1vw,20px);grid-template-rows:auto auto auto auto 1fr;align-content:start}
+.revs{display:flex;flex-wrap:wrap;align-items:center;gap:clamp(8px,1vw,18px);padding:clamp(8px,.8vw,14px) clamp(12px,1.2vw,22px);border-radius:14px;background:linear-gradient(90deg,rgba(40,70,20,.9),rgba(14,24,8,.95));border:1.5px solid #6fbf4a;color:#e9ffd8;font-size:clamp(13px,1vw,20px)}.revs[hidden]{display:none}
+.buys{margin:0 0 14px}.buys .bscr{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#7a5626 transparent}.buys .bscr thead th{position:sticky;top:0;z-index:1;background:#1c120b}.buys .bmore{margin:6px 0 0;font-size:12px;color:var(--tx3);text-align:center}.buys[hidden]{display:none}.buys h2{display:flex;align-items:center;gap:8px}.buys .bpk{font-weight:700;color:#ffe08a}
+.buys td.nm{text-align:left;color:#fff1d6;font-weight:600}.buys td.nm i{font-style:normal;font-size:.82em;font-weight:700;color:#9fd0ff;background:rgba(80,140,220,.18);border:1px solid rgba(120,170,240,.35);border-radius:6px;padding:0 5px;margin-left:6px}
+.buys td.nm.gst{color:var(--tx3);font-style:italic;font-weight:500}.gtag{display:inline-block;margin-left:6px;padding:0 5px;border-radius:5px;font-size:.72em;font-weight:700;font-style:normal;color:#cdb38a;border:1px solid rgba(205,179,138,.45);vertical-align:1px}.buys td.cc{text-align:left;white-space:nowrap;color:#fff1d6;font-weight:600}.buys td.pk{text-align:left}.buys td.am b{color:#b8ff8a;font-weight:700}.buys td.us{color:var(--tx3)}
+.buys tr.rf td{opacity:.6;text-decoration:line-through}.buys tr.rf td.am{text-decoration:none;opacity:1}.rfb{display:inline-block;margin-left:6px;padding:0 6px;border-radius:5px;background:#b8241a;color:#fff;font-size:11px;font-weight:700;text-decoration:none}
+.feed li.buy{background:linear-gradient(90deg,rgba(120,84,10,.55),rgba(40,28,4,.35));box-shadow:inset 0 0 0 1px rgba(255,200,80,.45)}.feed li.buy .tx b{color:#ffe08a}.feed li.buy .tx em{font-style:normal;color:#b8ff8a;font-weight:700}
+.revs.plats{background:linear-gradient(90deg,rgba(24,40,72,.92),rgba(10,16,30,.95));border-color:#5a8fd8;color:#dbe8ff}.revs.plats .rh{color:#9cc4ff}
+.revs.plats .rv b{margin-left:4px}.pfi{display:inline-flex;align-items:center;gap:4px}.pfi svg{width:1em;height:1em;flex:none}
+.pfb{flex:none;display:inline-flex;align-items:center;justify-content:center;width:1.55em;height:1.55em;border-radius:6px;margin-right:2px}.pfb svg{width:1.05em;height:1.05em}
+.pfb.ios{background:#2b2f36;color:#fff;border:1px solid #6b7280}.pfb.android{background:#173d20;color:#7ee08a;border:1px solid #3ddc84}.pfb.web{background:#2a2440;color:#c4b5fd;border:1px solid #7c6bd6}.pftot{display:inline-flex;gap:14px;margin-left:14px;font-size:.62em;vertical-align:middle;font-weight:600}.pftot .pfi b{font-size:1.15em}.pftot .pfi svg{width:1.15em;height:1.15em}.pftot .ios{color:#e5e7eb}.pftot .and{color:#7ee08a}.pfb.unk{background:transparent;color:#888;border:1px dashed #555}
+.tvstrips{display:grid;gap:clamp(8px,.8vw,14px);min-height:0}.tvstrips:empty{display:none}
+.plrow{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}.revs .rh{font-family:'Lilita One',Impact,sans-serif;font-size:clamp(16px,1.3vw,26px);color:#b8ff8a}.revs .rv b{font-family:'Lilita One',Impact,sans-serif;font-weight:400;font-size:clamp(18px,1.6vw,32px);color:#fff;margin-left:6px}.revs .rv{white-space:nowrap}.revs .rv i{font-style:normal;opacity:.75;font-size:.85em;margin-left:4px}.revs .rl{margin-left:auto;opacity:.85;font-size:.9em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:40%}
+.tvh{display:flex;align-items:center;gap:clamp(10px,1vw,18px);flex-wrap:wrap}
+.tvh .plogo{height:clamp(44px,4.6vw,86px)}
+.tvh h1{margin:0;font-family:"Lilita One",Impact,sans-serif;font-weight:400;font-size:clamp(22px,2.1vw,40px);color:#fff3d8;text-shadow:0 2px 0 #3a1e08}
+.tvh .st{display:flex;align-items:center;gap:8px;font-size:clamp(13px,1vw,18px);color:var(--tx2)}
+.tvh .st.err{color:#ff8a7a}
+.tvh .clock{margin-left:auto;font-family:"Lilita One",Impact,sans-serif;font-size:clamp(24px,2.4vw,48px);color:#fff1d6;font-variant-numeric:tabular-nums}
+.tvh .btn{height:auto;padding:6px 12px}
+.big{display:grid;gap:clamp(10px,1vw,18px);grid-template-columns:repeat(8,minmax(0,1fr))}
+.bt{position:relative;padding:clamp(12px,1.2vw,24px) clamp(12px,1.2vw,22px);border-radius:16px;background:linear-gradient(rgba(30,18,9,.96),rgba(12,7,4,.97));border:1.5px solid #a77a34;box-shadow:inset 0 1px 0 rgba(255,225,150,.2),0 6px 14px rgba(0,0,0,.55);min-width:0;overflow:hidden}
+.bt span{display:flex;align-items:center;gap:8px;color:var(--tx2);text-transform:uppercase;letter-spacing:1px;font-weight:700;font-size:clamp(12px,.95vw,19px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bt b{display:block;white-space:nowrap;overflow:hidden;font-family:"Lilita One",Impact,sans-serif;font-weight:400;font-size:clamp(40px,4.6vw,104px);line-height:1.05;color:#fff6e0;text-shadow:0 3px 0 #000;font-variant-numeric:tabular-nums;transition:color .4s}
+.bt em{display:block;font-style:normal;font-size:clamp(12px,.95vw,19px);color:var(--tx3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bt em .up{color:#8fe0a8}.bt em .dn{color:#ff8a7a}
+.bt.hl{border-color:#43d18a;background:linear-gradient(rgba(16,44,24,.96),rgba(8,22,12,.97))}
+.bt b.up{color:#7dffad}.bt b.dn{color:#ff9a8a}
+.bt::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .9s}
+.bt.flash::after{opacity:1;box-shadow:inset 0 0 0 3px #7dffad,inset 0 0 40px rgba(125,255,173,.25);transition:opacity .1s}
+.tvrow{display:grid;gap:clamp(10px,1vw,18px);grid-template-columns:repeat(7,minmax(0,1fr));min-height:0}.tvrow>.tvc{grid-column:span 4}.tvrow>.tvcol1{grid-column:span 3}/* üstteki 7 kartla aynı ızgara: aralar hizalı */
+.tvc{padding:clamp(12px,1.1vw,22px);border-radius:16px;background:linear-gradient(rgba(30,18,9,.96),rgba(12,7,4,.97));border:1.5px solid #a77a34;min-width:0;min-height:0;display:flex;flex-direction:column}
+.tvc h2{margin:0 0 8px;font-family:"Lilita One",Impact,sans-serif;font-weight:400;font-size:clamp(17px,1.35vw,28px);color:var(--g1)}
+.tvc h2 small{font-family:"Barlow Condensed",sans-serif;font-size:.62em;color:var(--tx3);margin-left:8px;font-weight:600}
+.tvc .legend{font-size:clamp(12px,.9vw,17px)}
+.tvcol{display:grid;gap:clamp(10px,1vw,18px);grid-template-rows:auto 1fr;min-height:0}
+.ret{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,.8vw,14px)}
+.ret div{padding:clamp(8px,.7vw,14px);border-radius:12px;background:rgba(0,0,0,.3);border:1px solid rgba(214,170,100,.2)}
+.ret span{display:block;font-size:clamp(11px,.8vw,16px);color:var(--tx2);text-transform:uppercase;letter-spacing:.6px;line-height:1.2}
+.ret b{display:block;font-family:"Lilita One",Impact,sans-serif;font-weight:400;font-size:clamp(26px,2.4vw,52px);line-height:1.1}
+.ret em{display:block;font-style:normal;font-size:clamp(11px,.8vw,15px);color:var(--tx3)}
+.ret .good b{color:#7dffad}.ret .mid b{color:#ffd56a}.ret .bad b{color:#ff9a8a}
+.feed{list-style:none;margin:0;padding:0 4px 0 0;display:grid;gap:6px;overflow-y:auto;overflow-x:hidden;align-content:start;flex:1;min-height:0;max-height:min(62vh,560px);overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-color:#c99a45 rgba(0,0,0,.35)}
+.feed::-webkit-scrollbar{width:10px;-webkit-appearance:none}.feed::-webkit-scrollbar-track{background:rgba(0,0,0,.35);border-radius:8px}.feed::-webkit-scrollbar-thumb{background:#c99a45;border-radius:8px;border:2px solid rgba(0,0,0,.35)}
+.feed li{display:flex;align-items:center;gap:10px;padding:clamp(6px,.5vw,10px) 10px;border-radius:10px;background:rgba(0,0,0,.28);font-size:clamp(14px,1.02vw,20px);transition:background 1.5s}
+.feed li.nw{background:rgba(67,209,138,.25)}
+.feed .fl{font-size:1.35em;line-height:1;flex:none;width:1.4em;text-align:center}
+.feed .cn{flex:none;width:6.4em;color:#e9c77e;font-weight:600;font-size:.9em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.feed .tx{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff1d6}
+.feed time{color:var(--tx3);flex:none;font-size:.88em}
+.feed .lvp{flex:none;font-size:.82em;font-weight:700;color:#9fd0ff;background:rgba(80,140,220,.18);border:1px solid rgba(120,170,240,.35);border-radius:6px;padding:1px 6px}
+.feed .cn{width:5.4em!important}
+.feed .nk{flex:none;max-width:8.5em;font-weight:700;color:#ffd56b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.feed .nk.gst{color:var(--tx3);font-weight:600;font-style:italic}
+.ccs{display:flex;flex-wrap:wrap;gap:8px}
+.ccs span{display:flex;align-items:center;gap:6px;padding:4px 10px;border-radius:9px;background:rgba(0,0,0,.3);font-size:clamp(14px,1vw,20px)}
+.ccs b{color:#fff6e0}
+.tvwarn{padding:8px 12px;border-radius:10px;border:1px solid var(--accent);color:var(--tx);font-size:clamp(13px,.9vw,17px)}
+.hchart{flex:1;min-height:150px;position:relative}
+.hchart svg{position:absolute;inset:0;width:100%;height:100%}
+.tv .hchart svg text{font-size:clamp(12px,.85vw,17px)}
+#x3c{height:240px;flex:none}
+@media (min-width:1101px){body.tvm{overflow:hidden}html:has(body.tvm){overflow:hidden;scrollbar-width:none}html:has(body.tvm)::-webkit-scrollbar{display:none}.tv{height:100vh;height:100dvh;min-height:0;grid-template-rows:auto auto auto auto minmax(0,1fr)}.tvrow,.tvcol,.tvc{min-height:0}.tvcol{grid-template-rows:auto minmax(0,1fr)}.tvcol1{grid-template-rows:minmax(0,1fr)}.feed{overflow-x:hidden;overflow-y:auto}}
+@media (max-width:1100px){.big{grid-template-columns:repeat(4,minmax(0,1fr))}.tvrow{grid-template-columns:1fr}.tvrow>.tvc,.tvrow>.tvcol1{grid-column:auto}}
+@media (max-width:620px){.big{grid-template-columns:repeat(2,minmax(0,1fr))}.tvh .clock{margin-left:0;order:5}.ret{grid-template-columns:1fr 1fr 1fr}.bt b{font-size:38px}}
+
+.tv{padding-left:max(clamp(10px,1.4vw,26px),env(safe-area-inset-left));padding-right:max(clamp(10px,1.4vw,26px),env(safe-area-inset-right));padding-top:max(clamp(10px,1.4vw,26px),env(safe-area-inset-top));padding-bottom:max(clamp(10px,1.4vw,26px),env(safe-area-inset-bottom))}
+.fopt{float:right;font-size:.62em;font-weight:500;color:#cdb98f;display:inline-flex;align-items:center;gap:5px;cursor:pointer;letter-spacing:0;text-transform:none}.fopt input{accent-color:#e9b44c;width:14px;height:14px}
+.flg{display:inline-block;width:1.3em;height:.95em;object-fit:cover;border-radius:2px;vertical-align:-.12em;box-shadow:0 0 0 1px rgba(255,255,255,.12)}.flg-w{width:auto;height:auto;box-shadow:none;object-fit:initial}
+.ccnote{color:#e9c77e;background:rgba(233,180,76,.08);border:1px solid rgba(233,180,76,.25);border-radius:8px;padding:6px 9px;margin:6px 0 10px;font-size:.86em}
+.hq{position:absolute;top:10px;right:10px;width:22px;height:22px;border-radius:50%;border:1.5px solid rgba(233,180,76,.55);background:rgba(0,0,0,.35);color:#e9c77e;font:700 13px/1 inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;z-index:2;opacity:.75;transition:opacity .15s,transform .15s}.hq:hover{opacity:1;transform:scale(1.1)}
+.tile{position:relative}.bt .hq{top:clamp(8px,.8vw,14px);right:clamp(8px,.8vw,14px);width:clamp(20px,1.4vw,28px);height:clamp(20px,1.4vw,28px);font-size:clamp(12px,.9vw,16px)}
+#hqm{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:9999;padding:16px}#hqm.on{display:flex}
+.hqbox{position:relative;max-width:460px;width:100%;background:linear-gradient(#2a1a0c,#140b05);border:1.5px solid #c99a45;border-radius:16px;padding:20px 22px 16px;box-shadow:0 18px 50px rgba(0,0,0,.6);color:#f3e6c8}.hqbox h3{margin:0 30px 10px 0;color:#f6d27a;font-size:20px}.hqtx p{margin:0 0 10px;line-height:1.5;font-size:15px}.hqx{position:absolute;top:10px;right:12px;background:none;border:0;color:#e9c77e;font-size:26px;cursor:pointer;line-height:1}
+.ccsnote{margin:10px 0 6px;font-size:.82em;color:#bfa77a;line-height:1.35}
 </style>
 </head>
 <body>
@@ -143,14 +239,14 @@ let NO_RANGE=false;
 const NAMES={install:'Kurulum',tut_done:'Öğreticiyi bitirdi',match1:'İlk FIGHT maçı',match5:'5+ maç',lvl5:'Seviye 5',signin:'Giriş yaptı',duel:'Düello yaptı',live:'Canlı düello yaptı'};
 const MODES={fight:'FIGHT (bot)',duel:'Düello',live:'Canlı düello',tut:'Öğretici'};
 const REASONS={ring:'Çukura düştü',hp:'Canı bitti',spin:'Dönüşü durdu',time:'Süre doldu',quit:'Pes etti'};
-const SPEND={chest0:'Sıradan sandık',chest1:'Nadir sandık',chest2:'Epik sandık',chest3:'Efsane sandık',skill:'Yetenek geliştirme',upgrade:'Eşya geliştirme',refill:'Live/Düello yenileme',shield:'Koruma Kalkanı',fee:'Maç giriş ücreti'};
-const CHEST=['Sıradan','Nadir','Epik','Efsane'],SRC={buy:'Market',win:'Zafer',gift:'Hediye'};
+const SPEND={chest0:'Sıradan sandık',chest1:'Nadir sandık',chest2:'Epik sandık',chest3:'Efsane sandık',chest4:'Gümüş sandık',chest5:'Altın sandık',skill:'Yetenek geliştirme',upgrade:'Eşya geliştirme',refill:'Live/Düello yenileme',shield:'Koruma Kalkanı',fee:'Maç giriş ücreti'};
+const CHEST=['Sıradan','Nadir','Epik','Efsane','Gümüş','Altın'],SRC={buy:'Market',win:'Zafer',gift:'Hediye'};
 
 function gate(msg){$('#app').innerHTML=`<div class="card gate"><h2>Spin Gladiators Panel</h2><p class="sub">Supabase'de belirlediğin panel şifresini gir. Bu cihazda hatırlanır.</p>
   <input id="k" type="password" placeholder="Panel şifresi" autocomplete="current-password"><button class="btn" id="go">Aç</button>${msg?`<p class="err">${msg}</p>`:''}</div>`;
   const go=()=>{KEY=$('#k').value.trim();try{localStorage.setItem('sgpanel.key',KEY)}catch(e){}load()};$('#go').onclick=go;$('#k').onkeydown=e=>{if(e.key==='Enter')go()};$('#k').focus()}
 
-async function load(){if(!KEY)return gate();
+async function load(){if(!KEY)return gate();if(MODE==='tv')return loadLive();document.body.classList.remove('tvm');
   if(!$('main'))$('#app').innerHTML='<p class="muted" style="padding:24px">Yükleniyor…</p>';
   try{const H={apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'},{f,t}=rgDates();
     let r=await fetch(SB_URL+'/rest/v1/rpc/analytics_range',{method:'POST',headers:H,body:JSON.stringify({p_key:KEY,p_from:f,p_to:t})});let j=await r.json();
@@ -192,17 +288,20 @@ function render(j){const t=j.totals||{},daily=j.daily||[],days=daily.map(d=>d.da
   const coh=(j.cohorts||[]);const avg=k=>{let a=0,b=0;coh.forEach(c=>{if(c[k]!=null){a+=c[k];b+=c.size}});return b?pct(a,b):null};
   const cell=(v,s)=>{if(v==null)return '<td class="muted">·</td>';const p=pct(v,s);return `<td style="background:rgba(${css('--heat')},${(0.08+0.8*Math.min(1,p/60)).toFixed(2)})" class="h" title="${fmt(v)} / ${fmt(s)}">${p}%</td>`};
   $('#app').innerHTML=`<header><img class="plogo" src="${LOGO}" alt="Spin Gladiators"><h1>Panel<small>${PL} (${fmt(j.days)} gün) · ${new Date().toLocaleString('tr-TR',{hour:'2-digit',minute:'2-digit',day:'numeric',month:'short'})} itibarıyla</small></h1>
-    <div class="ctl"><div class="seg" role="group" aria-label="Hazır dönem">${[1,3,7,14,30,60,90].map(d=>`<button data-d="${d}" aria-pressed="${RG.d===d}">${d} gün</button>`).join('')}</div>
+    <div class="ctl">${modeSeg()}<div class="seg" role="group" aria-label="Hazır dönem">${[1,3,7,14,30,60,90].map(d=>`<button data-d="${d}" aria-pressed="${RG.d===d}">${d} gün</button>`).join('')}</div>
       <form class="rng" id="rng" aria-label="Tarih aralığı"><label class="dbox"><span>Başlangıç</span><input type="date" id="rf" value="${RF}" max="${TD}"></label><label class="dbox"><span>Bitiş</span><input type="date" id="rt" value="${RT}" max="${TD}"></label><button class="btn pri" type="submit">Uygula</button></form><button class="btn" id="ref">Yenile</button><button class="btn" id="out" title="Şifreyi bu cihazdan sil">Çıkış</button></div></header>
-  <main>${NO_RANGE?`<p class="warn">Tarih aralığı için Supabase'de <b>supabase_v14_panel.sql</b> çalıştırılmalı. Şimdilik en yakın hazır dönem gösteriliyor.</p>`:''}${NEED16?`<p class="warn">"Aktif oyuncu" ve "Giriş yapan" kartları için Supabase'de <b>supabase_v16_panel.sql</b> çalıştırılmalı.</p>`:''}
+  <main><div class="livestrip" id="lstrip" hidden></div>${NO_RANGE?`<p class="warn">Tarih aralığı için Supabase'de <b>supabase_v14_panel.sql</b> çalıştırılmalı. Şimdilik en yakın hazır dönem gösteriliyor.</p>`:''}${NEED16?`<p class="warn">"Aktif oyuncu" ve "Giriş yapan" kartları için Supabase'de <b>supabase_v16_panel.sql</b> çalıştırılmalı.</p>`:''}
     <section class="tiles">
-      <div class="tile"><span>Kurulum</span><b>${fmt(K.inst)}</b><em>toplam: ${fmt(t.installs)}</em></div>
-      <div class="tile"><span>Aktif oyuncu</span><b>${K.act!=null?fmt(K.act):'–'}</b><em>günlük ort.: ${fmt(K.avgDau)}</em></div>
-      <div class="tile"><span>Maç</span><b>${fmt(K.mat)}</b><em>${K.ply?'oyuncu başı: '+(K.mat/K.ply).toFixed(1):'günlük ort.: '+fmt(Math.round(K.mat/ND))}</em></div>
-      <div class="tile"><span>Oturum</span><b>${fmt(K.ses)}</b><em>günlük ort.: ${fmt(Math.round(K.ses/ND))}</em></div>
-      <div class="tile"><span>Ort. D1 retention</span><b>${avg('d1')!=null?avg('d1')+'%':'–'}</b><em>D7: ${avg('d7')!=null?avg('d7')+'%':'–'} · D30: ${avg('d30')!=null?avg('d30')+'%':'–'}</em></div>
-      <div class="tile"><span>Giriş yapan</span><b>${K.sig!=null?fmt(K.sig):'–'}</b><em>${K.sig!=null&&K.act?pct(K.sig,K.act)+'% aktiflerin':'dönemde oynayan'}</em></div>
+      <div class="tile"><button class="hq" data-h="inst" title="Nasıl hesaplanıyor?">?</button><span>Kurulum</span><b>${fmt(K.inst)}</b><em>toplam: ${fmt(t.installs)}</em></div>
+      <div class="tile"><button class="hq" data-h="act" title="Nasıl hesaplanıyor?">?</button><span>Aktif oyuncu</span><b>${K.act!=null?fmt(K.act):'–'}</b><em>günlük ort.: ${fmt(K.avgDau)}</em></div>
+      <div class="tile"><button class="hq" data-h="dmat" title="Nasıl hesaplanıyor?">?</button><span>Maç</span><b>${fmt(K.mat)}</b><em>${K.ply?'oyuncu başı: '+(K.mat/K.ply).toFixed(1):'günlük ort.: '+fmt(Math.round(K.mat/ND))}</em></div>
+      <div class="tile"><button class="hq" data-h="ses" title="Nasıl hesaplanıyor?">?</button><span>Oturum</span><b>${fmt(K.ses)}</b><em>günlük ort.: ${fmt(Math.round(K.ses/ND))}</em></div>
+      <div class="tile"><button class="hq" data-h="d1" title="Nasıl hesaplanıyor?">?</button><span>Ort. D1 retention</span><b>${avg('d1')!=null?avg('d1')+'%':'–'}</b><em>D7: ${avg('d7')!=null?avg('d7')+'%':'–'} · D30: ${avg('d30')!=null?avg('d30')+'%':'–'}</em></div>
+      <div class="tile"><button class="hq" data-h="dgla" title="Nasıl hesaplanıyor?">?</button><span>Toplam gladyatör</span><b>${t.gladiators!=null?fmt(t.gladiators):'–'}</b><em>${t.gladiators!=null?'kayıtlı hesap':'v27 SQL çalışınca görünür'}</em></div>
+      <div class="tile"><button class="hq" data-h="sig" title="Nasıl hesaplanıyor?">?</button><span>Giriş yapan</span><b>${K.sig!=null?fmt(K.sig):'–'}</b><em>${K.sig!=null&&K.act?pct(K.sig,K.act)+'% aktiflerin':'dönemde oynayan'}</em></div>
+      <div class="tile"><button class="hq" data-h="dgst" title="Nasıl hesaplanıyor?">?</button><span>Misafir oyuncu</span><b>${t.installs!=null&&t.signed!=null?fmt(Math.max(0,t.installs-t.signed)):'–'}</b><em>${K.sig!=null&&K.act!=null?'dönemde oynayan: '+fmt(Math.max(0,K.act-K.sig)):'giriş yapmamış cihaz'}</em></div>
     </section>
+    <div class="revs" id="rgrev" hidden style="margin:0 0 10px"></div><div class="card buys" id="rgbuy" hidden></div><div class="revs plats" id="rgplat" hidden style="margin:0 0 14px"></div>
     <section class="grid">
       <div class="card"><h2>Günlük oyuncu ve kurulum</h2><p class="sub">${PL} · aktif cihaz (DAU) ve yeni kurulum</p><div id="c1"></div></div>
       <div class="card"><h2>Günlük maç ve oturum</h2><p class="sub">${PL} · oynanan maç ve oyunu açma</p><div id="c2"></div></div>
@@ -224,12 +323,13 @@ function render(j){const t=j.totals||{},daily=j.daily||[],days=daily.map(d=>d.da
     <section class="grid">
       <div class="card"><h2>Altın harcamaları</h2><p class="sub">${PL} · toplam altın (işlem sayısı)</p><div id="c6"></div></div>
       <div class="card"><h2>Açılan sandıklar</h2><p class="sub">${PL} · nereden geldi</p><div class="scroll"><table class="tbl"><thead><tr><th>Sandık</th>${Object.values(SRC).map(s=>`<th>${s}</th>`).join('')}<th>Toplam</th></tr></thead><tbody>
-        ${[0,1,2,3].map(tt=>{const ch=(j.chests||[]).filter(c=>c.t===tt);const by=s=>(ch.find(c=>c.src===s)||{}).n||0;const tot=ch.reduce((a,c)=>a+c.n,0);return `<tr><td>${CHEST[tt]}</td>${Object.keys(SRC).map(s=>`<td>${fmt(by(s))}</td>`).join('')}<td><b>${fmt(tot)}</b></td></tr>`}).join('')}</tbody></table></div></div>
+        ${[0,1,2,3,4,5].map(tt=>{const ch=(j.chests||[]).filter(c=>c.t===tt);const by=s=>(ch.find(c=>c.src===s)||{}).n||0;const tot=ch.reduce((a,c)=>a+c.n,0);return `<tr><td>${CHEST[tt]}</td>${Object.keys(SRC).map(s=>`<td>${fmt(by(s))}</td>`).join('')}<td><b>${fmt(tot)}</b></td></tr>`}).join('')}</tbody></table></div></div>
     </section>
     <section class="grid">
       <div class="card"><h2>Oyuncuların ulaştığı seviye</h2><p class="sub">Tüm zamanlar · her cihazın ulaştığı en yüksek seviye</p><div id="c7"></div></div>
       <div class="card"><h2>Sürümler</h2><p class="sub">Son 7 günde aktif cihazların uygulama sürümü</p><div id="c8"></div></div>
     </section>
+    ${extraHTML(j)}
   </main>`;
   lineChart($('#c1'),days,[{n:'Aktif (DAU)',c:'--s1',v:daily.map(d=>d.dau)},{n:'Yeni kurulum',c:'--s2',v:daily.map(d=>d.installs)}]);
   lineChart($('#c2'),days,[{n:'Maç',c:'--s1',v:daily.map(d=>d.matches)},{n:'Oturum',c:'--s3',v:daily.map(d=>d.sessions)}]);
@@ -237,16 +337,271 @@ function render(j){const t=j.totals||{},daily=j.daily||[],days=daily.map(d=>d.da
   const B=['1–5','6–10','11–15','16–20','21–25','26–30','31+'];
   hbars($('#c4'),(j.fight_by_lvl||[]).map(r=>({k:'Sv. '+B[r.b],v:r.win,lbl:r.win+'%',sm:fmt(r.n)+' maç'})),{max:100,color:'--s3'});
   hbars($('#c5'),(j.reasons||[]).map(r=>({k:REASONS[r.r]||r.r,v:r.n})),{color:'--s2'});
-  hbars($('#c6'),(j.spend||[]).map(r=>({k:SPEND[r.w]||r.w,v:r.gold,sm:'('+fmt(r.n)+')'})),{color:'--s4'});
+  hbars($('#c6'),(j.spend||[]).filter(r=>r.w!=='fee').map(r=>({k:SPEND[r.w]||r.w,v:r.gold,sm:'('+fmt(r.n)+')'})),{color:'--s4'});
   const lv=(j.levels||[]);const LB=[[1,2],[3,4],[5,6],[7,10],[11,15],[16,20],[21,30],[31,999]];
   hbars($('#c7'),LB.map(([a,b])=>({k:b>=999?'Sv. '+a+'+':a===b?'Sv. '+a:'Sv. '+a+'–'+b,v:lv.filter(x=>x.l>=a&&x.l<=b).reduce((s,x)=>s+x.n,0)})));
   hbars($('#c8'),(j.versions||[]).map(v=>({k:v.v,v:v.n})));
+  try{extraDraw(j)}catch(e){console.error(e)}bindMode();liveStrip();
   document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{RG={d:+b.dataset.d};saveRG();load()});
   $('#rng').onsubmit=e=>{e.preventDefault();let f=$('#rf').value,t=$('#rt').value;if(!f||!t)return;if(f>t)[f,t]=[t,f];if(t>TD)t=TD;if(f>t)f=t;RG={f,t};saveRG();load()};
   $('#ref').onclick=load;$('#out').onclick=()=>{try{localStorage.removeItem('sgpanel.key')}catch(e){}KEY='';gate()};
 }
-load();setInterval(()=>{if(KEY&&!document.hidden&&$('main'))load()},120000);
 
+/* ================= 1.0.9: BASİT (TV) MOD + CANLI VERİ =================
+   Basit mod 5 sn'de bir analytics_live'ı okur; sayfa yenilenmez, değişen sayılar sayarak artar/azalır.
+   Detaylı mod eski panel + yeni kartlar; üstte canlı şerit 30 sn'de bir güncellenir. */
+/* Windows bayrak emojilerini çizmediği için bayraklar görsel olarak yüklenir (flagcdn) */
+const PF_SVG={ios:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.8 1.2 1.8 2.6 3.1 2.5 1.3-.1 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.6-4.2zM13.9 4.9c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg>',android:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.5l1.8-3.1c.1-.2 0-.4-.2-.5-.2-.1-.4 0-.5.2l-1.8 3.2C15.5 8.6 13.8 8.2 12 8.2s-3.5.4-4.9 1.1L5.3 6.1c-.1-.2-.3-.3-.5-.2-.2.1-.3.3-.2.5l1.8 3.1C3.4 11.1 1.4 14 1.1 17.4h21.8c-.3-3.4-2.3-6.3-5.3-7.9zM7 14.7c-.6 0-1-.4-1-1s.4-1 1-1 1 .4 1 1-.4 1-1 1zm10 0c-.6 0-1-.4-1-1s.4-1 1-1 1 .4 1 1-.4 1-1 1z"/></svg>',web:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>'};
+const PF_N={ios:'iOS',android:'Android',web:'Web','?':'Bilinmiyor'};
+const PFB=pf=>{if(!pf||pf==='?')pf='ios';const k=PF_SVG[pf]?pf:'unk';return `<span class="pfb ${k}" title="${PF_N[pf]||'Platform bilinmiyor (eski sürüm)'}">${PF_SVG[pf]||'?'}</span>`};
+const PFV=(o,k)=>+((o||{})[k]||0)+(k==='ios'?+((o||{})['?']||0)+(+((o||{})['']||0)):0);
+const PFLINE=(o,lbl,sub)=>{o=o||{};const i=PFV(o,'ios'),a=PFV(o,'android'),w=PFV(o,'web'),u=0,t=i+a+w;const sh=x=>t?` <i>%${Math.round(100*x/t)}</i>`:'';
+  return `<span class="rv"><span style="opacity:.8">${lbl}</span> <span class="pfi">${PF_SVG.ios}<b>${fmt(i)}</b>${sh(i)}</span> <span class="pfi">${PF_SVG.android}<b>${fmt(a)}</b>${sh(a)}</span>${w?` <span class="pfi">${PF_SVG.web}<b>${fmt(w)}</b></span>`:''}${u&&sub?` <i title="Platform bilgisi gelmeden önceki sürümlerden">· ${fmt(u)} bilinmiyor</i>`:''}</span>`};
+const FLAG=cc=>/^[A-Z]{2}$/.test(cc||'')?`<img class="flg" src="https://flagcdn.com/w40/${cc.toLowerCase()}.png" alt="${cc}" loading="lazy" decoding="async">`:'<span class="flg flg-w">🌍</span>';
+let CCN=null;try{CCN=new Intl.DisplayNames(['tr'],{type:'region'})}catch(e){}
+const CCS={US:'ABD',GB:'İngiltere',AE:'BAE',KR:'Güney Kore',CZ:'Çekya',BA:'Bosna Hersek',DO:'Dominik C.',CD:'Kongo DC'};
+const ccShort=cc=>cc?(CCS[cc]||ccName(cc)):'Bilinmiyor';
+const ccName=cc=>{try{return CCN&&cc?CCN.of(cc):cc||'?'}catch(e){return cc||'?'}};
+const CHN={maximus:'Maximus',brutus:'Brutus',lycus:'Lycus',aurelia:'Lagerth',nyx:'Barbara',freya:'Asia'};
+const CHEST6=['Sıradan','Nadir','Epik','Efsane','Gümüş','Altın'];
+const FEATN={daily:'30 günlük takvim',wheel:'Şans Çarkı',week_q:'Haftalık görev ödülü',week_all:'Tüm haftalık görevler',comeback:'Geri dönüş sandığı',imp_piece:'İmparator Seti parçası',char_change:'Gladyatör değiştirme',level_pick:'Seviye seçimi',review_btn:'Puan ver butonu'};
+const IPH={'iPhone10,1':'iPhone 8','iPhone10,4':'iPhone 8','iPhone10,2':'iPhone 8 Plus','iPhone10,5':'iPhone 8 Plus','iPhone10,3':'iPhone X','iPhone10,6':'iPhone X','iPhone11,2':'iPhone XS','iPhone11,4':'iPhone XS Max','iPhone11,6':'iPhone XS Max','iPhone11,8':'iPhone XR','iPhone12,1':'iPhone 11','iPhone12,3':'iPhone 11 Pro','iPhone12,5':'iPhone 11 Pro Max','iPhone12,8':'iPhone SE (2.)','iPhone13,1':'iPhone 12 mini','iPhone13,2':'iPhone 12','iPhone13,3':'iPhone 12 Pro','iPhone13,4':'iPhone 12 Pro Max','iPhone14,4':'iPhone 13 mini','iPhone14,5':'iPhone 13','iPhone14,2':'iPhone 13 Pro','iPhone14,3':'iPhone 13 Pro Max','iPhone14,6':'iPhone SE (3.)','iPhone14,7':'iPhone 14','iPhone14,8':'iPhone 14 Plus','iPhone15,2':'iPhone 14 Pro','iPhone15,3':'iPhone 14 Pro Max','iPhone15,4':'iPhone 15','iPhone15,5':'iPhone 15 Plus','iPhone16,1':'iPhone 15 Pro','iPhone16,2':'iPhone 15 Pro Max','iPhone17,3':'iPhone 16','iPhone17,4':'iPhone 16 Plus','iPhone17,1':'iPhone 16 Pro','iPhone17,2':'iPhone 16 Pro Max','iPhone17,5':'iPhone 16e'};
+const devName=d=>IPH[d]||(/^iPad/.test(d||'')?'iPad ('+d.slice(4)+')':d||'?');
+/* sektörde sık anılan kaba hedefler (orta/hafif mobil oyunlar) — kesin kural değil, yön gösterir */
+const BENCH={d1:[35,25],d7:[12,7],d30:[5,2.5],stick:[20,12],play:[20,10],mpd:[6,3],tut:[80,65]};
+const grade=(k,v)=>v==null?'na':v>=BENCH[k][0]?'good':v>=BENCH[k][1]?'mid':'bad';
+const GL={good:'iyi',mid:'orta',bad:'zayıf',na:''};
+const ago=s=>{const d=Math.max(0,(Date.now()-new Date(s))/1000);return d<60?'az önce':d<3600?Math.floor(d/60)+' dk önce':Math.floor(d/3600)+' sa önce'};
+const rpcH=()=>({apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'});
+async function rpc(fn,b){const r=await fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:rpcH(),body:JSON.stringify(b)});let j={};try{j=await r.json()}catch(e){}
+  if(!r.ok){const e=new Error(j.message||('HTTP '+r.status));e.status=r.status;e.body=JSON.stringify(j);throw e}return j}
+const missing=e=>e&&(e.status===404||/PGRST202|Could not find the function/.test(e.body||''));
+const badKey=e=>/bad_key/.test((e&&e.body)||'');
+
+let MODE='detail';try{const q=new URLSearchParams(location.search);MODE=q.has('tv')?'tv':q.has('detay')?'detail':(localStorage.getItem('sgpanel.mode')||'detail')}catch(e){}
+function setMode(m){MODE=m;try{localStorage.setItem('sgpanel.mode',m)}catch(e){}document.body.classList.toggle('tvm',m==='tv');
+  if(m==='tv'){TVB=false;wake(true);loadLive()}else{wake(false);if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});$('#app').innerHTML='';load()}}
+const modeSeg=()=>`<div class="seg modeseg" role="group" aria-label="Görünüm"><button data-mode="tv" aria-pressed="${MODE==='tv'}">Basit</button><button data-mode="detail" aria-pressed="${MODE!=='tv'}">Detaylı</button></div>`;
+const bindMode=()=>document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+
+/* ekran kararmasın (TV'de açık kalsın) */
+let WL=null;async function wake(on){try{if(on&&'wakeLock' in navigator&&!WL){WL=await navigator.wakeLock.request('screen');WL.addEventListener('release',()=>{WL=null})}else if(!on&&WL){await WL.release();WL=null}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&MODE==='tv'){wake(true);loadLive()}});
+
+/* sayı animasyonu: değer değişince eski değerden yeniye sayar, kart kısa bir an parlar */
+/* büyük sayılar kutuya sığsın: tüm kartlar aynı boyutta küçülür (en uzun sayıya göre) */
+let FIT_T=0;function fitBig(){clearTimeout(FIT_T);FIT_T=setTimeout(()=>{const bs=[...document.querySelectorAll('.big .bt b')];if(!bs.length)return;bs.forEach(b=>b.style.fontSize='');
+  const base=parseFloat(getComputedStyle(bs[0]).fontSize);let k=1;bs.forEach(b=>{const w=b.clientWidth,sw=b.scrollWidth;if(w&&sw>w)k=Math.min(k,w/sw)});
+  if(k<1){const px=Math.floor(base*k*0.97);bs.forEach(b=>b.style.fontSize=px+'px')}},30)}
+window.addEventListener('resize',fitBig);
+function setNum(el,v,f){if(!el)return;f=f||fmt;if(v==null){el.textContent='–';el._v=null;fitBig();return}
+  const o=el._v;el._v=v;if(o==null||o===v||typeof v!=='number'){el.textContent=f(v);fitBig();return}
+  const t0=performance.now(),D=900,up=v>o;el.classList.remove('up','dn');el.classList.add(up?'up':'dn');
+  const card=el.closest('.bt');if(card&&up){card.classList.remove('flash');void card.offsetWidth;card.classList.add('flash');setTimeout(()=>card.classList.remove('flash'),700)}
+  const step=n=>{const k=Math.min(1,(n-t0)/D),e=1-Math.pow(1-k,3);el.textContent=f(Math.round(o+(v-o)*e));if(k<1&&el._v===v)requestAnimationFrame(step);else if(el._v===v){el.textContent=f(v);fitBig();setTimeout(()=>el.classList.remove('up','dn'),1600)}};requestAnimationFrame(step)}
+const cmp=(now,then)=>{if(then==null)return '';if(!then)return now?`<span class="up">▲ yeni</span>`:'';const p=Math.round(100*(now-then)/then);return p===0?'<span>= aynı</span>':`<span class="${p>0?'up':'dn'}">${p>0?'▲':'▼'} %${Math.abs(p)}</span>`};
+
+let TVB=false,LIVE_FALLBACK=false,LAST_OK=0,SEEN=new Set(),TV_T=null;
+function fromRange(r){const t=r.totals||{},d=r.daily||[],last=d[d.length-1]||{};return {fallback:true,online:null,in_match:null,dau:t.dau,total:t.installs,signed:t.signed,gladiators:t.gladiators,new:last.installs,matches:t.matches_today,hourly:null,feed:[],countries:[]}}
+let LL_BUSY=false;
+async function loadLive(){if(!KEY)return gate();if(MODE!=='tv'||LL_BUSY)return;LL_BUSY=true;
+  try{let j;try{j=await rpc('analytics_live',{p_key:KEY});LIVE_FALLBACK=false}catch(e){if(badKey(e)||!missing(e))throw e;LIVE_FALLBACK=true;j=fromRange(await rpc('analytics_range',{p_key:KEY,p_from:null,p_to:null}))}
+    try{const o=await rpc('analytics_opens',{p_key:KEY});j.opens=o.opens;j.opens_y_now=o.opens_y_now;j.openers=o.openers}catch(e){if(badKey(e))throw e;j.opens=undefined}
+    LAST_OK=Date.now();renderLive(j);loadRev()}
+  catch(e){if(badKey(e)){try{localStorage.removeItem('sgpanel.key')}catch(_){}KEY='';return gate('Şifre yanlış.')}
+    if(!TVB){$('#app').innerHTML=`<div class="card gate"><h2>Bağlanılamadı</h2><p class="err">${String(e.message||e)}</p><button class="btn" onclick="loadLive()">Tekrar dene</button></div>`}stamp()}finally{LL_BUSY=false}}
+/* 1.1.0: uygulama içi satın alma geliri (v35). Tutarlar USD, Apple kesintisi öncesi. */
+/* v22b: rapor ekranında platform dağılımı (v37 SQL) */
+async function loadPlatR(){const el=$('#rgplat');if(!el)return;try{const {f,t}=rgDates();const P=await rpc('analytics_platforms',{p_key:KEY,p_from:f,p_to:t});
+  if(!$('#rgplat'))return;el.innerHTML=`<span class="rh">📱 Platform</span>${PFLINE(P.installs,'Dönemde kurulum')}${PFLINE(P.active,'Dönemde oynayan')}${PFLINE(P.total,'Tüm zamanlar',1)}`;el.hidden=false}
+  catch(e){el.hidden=true}}
+{const R0=render;render=function(j){const r=R0.apply(this,arguments);try{loadPlatR()}catch(e){}try{loadRev(true)}catch(e){}return r}}
+const PKID=p=>String(p||'').split(':')[0];const PKN={sg_starter:'Başlangıç Paketi',sg_chest5:'5 Sandık',sg_gold_10k:'10.000 altın',sg_gold_50k:'50.000 altın',sg_gold_100k:'100.000 altın',sg_gold_300k:'300.000 altın',sg_gold_500k:'500.000 altın'};
+const BUYAMT=x=>x.loc!=null?Number(x.loc).toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2})+' '+(x.cur==='TRY'?'₺':(x.cur||'')):'$'+Number(x.usd||0).toFixed(2);
+const BUYT=at=>{const d=new Date(at),n=new Date(),hm=d.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});return d.toDateString()===n.toDateString()?hm:d.toLocaleDateString('tr-TR',{day:'numeric',month:'short'})+' '+hm};
+function renderBuys(r){const el=$('#rgbuy');if(!el)return;const L=(r.recent||[]);
+  if(!L.length){el.hidden=true;return}
+  el.innerHTML=`<h2>🛒 Son satın almalar</h2><p class="sub">En yeni en üstte · son 5 görünür, daha eskileri için kutunun içinde aşağı kaydır · tutar oyuncunun ödediği yerel para, yanında dolar karşılığı (mağaza kesintisi öncesi)</p>
+  <div class="scroll bscr"><table class="tbl"><thead><tr><th>Zaman</th><th style="text-align:left">Oyuncu</th><th style="text-align:left">Ülke</th><th style="text-align:left">Paket</th><th>Tutar</th><th>$</th></tr></thead><tbody>${L.map(x=>`<tr class="${x.refund?'rf':''}">
+    <td>${BUYT(x.at)}</td><td class="nm ${x.nm?'':'gst'}">${x.nm?NKE(x.nm)+(x.lv?`<i>Sv. ${x.lv|0}</i>`:'')+(x.gst?'<span class="gtag">misafir</span>':''):'Misafir'}</td>
+    <td class="cc">${x.cc?FLAG(x.cc)+' '+ccName(x.cc):'Bilinmiyor'}</td>
+    <td class="pk"><span class="bpk">${PKN[PKID(x.p)]||x.p||'?'}</span></td><td class="am"><b>${BUYAMT(x)}</b>${x.refund?'<span class="rfb">İADE</span>':''}</td>
+    <td class="us">$${Number(x.usd||0).toFixed(2)}</td></tr>`).join('')}</tbody></table></div>${L.length>5?`<p class="bmore">▼ ${L.length-5} satış daha · aşağı kaydır</p>`:''}`;
+  el.hidden=false;
+  /* kutu yüksekliği: başlık + ilk 5 satır */
+  requestAnimationFrame(()=>{const sc=el.querySelector('.bscr'),rows=sc&&sc.querySelectorAll('tbody tr');if(!sc||!rows||rows.length<=5){if(sc)sc.style.maxHeight='';return}
+    const th=sc.querySelector('thead').getBoundingClientRect().height,r5=rows[4].getBoundingClientRect().bottom-rows[0].getBoundingClientRect().top;sc.style.maxHeight=Math.ceil(th+r5+2)+'px';
+    const mo=el.querySelector('.bmore');if(mo)sc.onscroll=()=>{mo.style.visibility=sc.scrollTop+sc.clientHeight>=sc.scrollHeight-4?'hidden':''}})}
+/* Basit görünüm: satın almalar "Son olaylar" akışına 💰 satırı olarak katılır (30 sn'de bir çekilir) */
+/* ===== yeni satışta havai fişek (Basit + Detaylı) ===== */
+let BUY_SEEN=null;
+const FWCSS=document.createElement('style');FWCSS.textContent=`#fwc{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9998}
+#fwb{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) scale(.6);opacity:0;z-index:9999;pointer-events:none;padding:22px 44px 26px;border-radius:26px;max-width:92vw;text-align:center;
+ background:radial-gradient(120% 140% at 50% 0%,#7a4c0c,#2a1806 70%);box-shadow:0 0 0 3px #ffd25e,0 0 40px rgba(255,190,60,.8),0 18px 50px rgba(0,0,0,.6);transition:transform .45s cubic-bezier(.2,1.6,.4,1),opacity .35s}
+#fwb.on{opacity:1;transform:translate(-50%,-50%) scale(1)}#fwb .t{font-family:var(--disp,inherit);font-size:clamp(24px,3.4vw,52px);letter-spacing:2px;color:#ffe08a;text-shadow:0 2px 0 #000}
+#fwb .m{margin-top:10px;font-size:clamp(18px,2.4vw,38px);font-weight:700;color:#fff;white-space:nowrap}#fwb .m em{font-style:normal;color:#b8ff8a}#fwb .flg{height:1em;width:auto}`;document.head.appendChild(FWCSS);
+function fwSound(){try{const A=window.__fwA||(window.__fwA=new (window.AudioContext||window.webkitAudioContext)());if(A.state==='suspended')A.resume();
+  [523,659,784,1047].forEach((f,i)=>{const o=A.createOscillator(),g=A.createGain(),t=A.currentTime+i*.09;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+.5);o.connect(g).connect(A.destination);o.start(t);o.stop(t+.55)})}catch(e){}}
+document.addEventListener('pointerdown',()=>{try{const A=window.__fwA||(window.__fwA=new (window.AudioContext||window.webkitAudioContext)());A.resume()}catch(e){}},{once:true});
+function celebrate(x){
+  let b=document.getElementById('fwb');if(!b){b=document.createElement('div');b.id='fwb';document.body.appendChild(b)}
+  b.innerHTML=`<div class="t">🎉 YENİ SATIŞ 🎉</div><div class="m">${x.cc?FLAG(x.cc)+' ':''}${x.nm?NKE(x.nm):'Bir oyuncu'} · ${PKN[PKID(x.p)]||x.p||'paket'} · <em>${BUYAMT(x)}</em></div>`;
+  requestAnimationFrame(()=>b.classList.add('on'));clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove('on'),9000);
+  fwSound();
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  let c=document.getElementById('fwc');if(!c){c=document.createElement('canvas');c.id='fwc';document.body.appendChild(c)}
+  const dpr=Math.min(2,devicePixelRatio||1),W=c.width=innerWidth*dpr,H=c.height=innerHeight*dpr,ctx=c.getContext('2d');
+  const COL=['#ffd25e','#ff6a5a','#7be35a','#5ab8ff','#ff8ad8','#ffffff','#ffb347'],P=[],R=[];let t0=performance.now(),launched=0;
+  const launch=()=>{const x0=W*(.03+Math.random()*.94);R.push({x:x0,y:H,vx:(Math.random()-.5)*3*dpr,vy:-(H*.016+Math.random()*H*.006),ty:H*(.08+Math.random()*.62),c:COL[Math.random()*COL.length|0]})};
+  const burst=(x,y,col)=>{if(P.length>9000)return;const k=Math.min(W,H)/(900*dpr),n=110+Math.random()*80|0,sp=(3+Math.random()*3.2)*dpr*Math.max(.8,k),c2=COL[Math.random()*COL.length|0],ring=Math.random()<.35;for(let i=0;i<n;i++){const a=Math.PI*2*i/n,v=sp*(.5+Math.random()*.6);P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,d:.008+Math.random()*.008,c:Math.random()<.2?'#fff':col})}if(ring)for(let i=0;i<60;i++){const a=Math.PI*2*i/60;P.push({x,y,vx:Math.cos(a)*sp*.45,vy:Math.sin(a)*sp*.45,l:1,d:.012,c:c2})}};
+  cancelAnimationFrame(c._r);
+  for(let i=0;i<6;i++)launch();launched=6;for(let i=0;i<5;i++)setTimeout(()=>burst(W*(.08+Math.random()*.84),H*(.1+Math.random()*.6),COL[Math.random()*COL.length|0]),i*260);
+  const step=now=>{const el=now-t0;while(launched<45&&el>(launched-6)*190){launch();launched++}
+    ctx.globalCompositeOperation='destination-out';ctx.fillStyle='rgba(0,0,0,.22)';ctx.fillRect(0,0,W,H);ctx.globalCompositeOperation='lighter';
+    for(let i=R.length-1;i>=0;i--){const r=R[i];r.x+=r.vx;r.y+=r.vy;r.vy+=.06*dpr;ctx.fillStyle=r.c;ctx.beginPath();ctx.arc(r.x,r.y,2.4*dpr,0,7);ctx.fill();if(r.y<=r.ty||r.vy>=0){burst(r.x,r.y,r.c);R.splice(i,1)}}
+    for(let i=P.length-1;i>=0;i--){const q=P[i];q.x+=q.vx;q.y+=q.vy;q.vx*=.985;q.vy=q.vy*.985+.035*dpr;q.l-=q.d;if(q.l<=0){P.splice(i,1);continue}ctx.globalAlpha=q.l;ctx.fillStyle=q.c;ctx.beginPath();ctx.arc(q.x,q.y,2.2*dpr,0,7);ctx.fill()}
+    ctx.globalAlpha=1;
+    if(el<10000||P.length||R.length)c._r=requestAnimationFrame(step);else ctx.clearRect(0,0,W,H)};
+  c._r=requestAnimationFrame(step)}
+function checkNewBuys(r){const L=(r.recent||[]).filter(x=>!x.refund),key=x=>x.at+'|'+x.p;
+  if(!BUY_SEEN){BUY_SEEN=new Set(L.map(key));return}
+  const nw=L.filter(x=>!BUY_SEEN.has(key(x)));nw.forEach(x=>BUY_SEEN.add(key(x)));
+  const fresh=nw.filter(x=>Date.now()-Date.parse(x.at)<15*6e4);if(fresh.length)celebrate(fresh[0])}
+window.__celebrate=celebrate;
+setInterval(()=>{try{if(KEY)loadBuyFeed()}catch(e){}},15000);
+let BUY_FEED=[],BUYF_T=0;async function loadBuyFeed(){if(Date.now()-BUYF_T<14000)return;BUYF_T=Date.now();
+  try{const r=await rpc('analytics_revenue',{p_key:KEY});try{checkNewBuys(r)}catch(e){}const old=BUY_FEED.length;BUY_FEED=(r.recent||[]).filter(x=>Date.now()-Date.parse(x.at)<3*36e5).map(x=>({at:x.at,k:'buy',n:x.nm||'',l:x.lv||'',cc:x.cc||'',_b:x}));
+    {const usd=v=>'$'+Number(v||0).toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2});const vr=$('#v_rev');
+     if(vr){setNum(vr,Math.round(Number(r.today||0)*100)/100,usd);$('#e_rev').innerHTML=`${fmt(r.today_n||0)} satış · dün ${usd(r.y)}`}}
+    if(BUY_FEED.length!==old&&window.LAST_LIVE)renderLive(window.LAST_LIVE)}catch(e){}}
+let REV_T=0;async function loadRev(force){const el=$('#rgrev')||$('#tvrev');if(!el)return;if(!force&&Date.now()-REV_T<30000&&!el.hidden)return;REV_T=Date.now();
+  try{const r=await rpc('analytics_revenue',{p_key:KEY});const $u=v=>'$'+Number(v||0).toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2});
+    const NM={sg_starter:'Başlangıç',sg_chest5:'5 Sandık',sg_gold_10k:'10.000 altın',sg_gold_50k:'50.000 altın',sg_gold_100k:'100.000 altın',sg_gold_300k:'300.000 altın',sg_gold_500k:'500.000 altın'};
+    renderBuys(r);const last=(r.recent||[]).find(x=>!x.refund);
+    el.innerHTML=`<span class="rh">💰 Gelir</span><span class="rv">Bugün<b>${$u(r.today)}</b><i>${fmt(r.today_n)} satış</i></span><span class="rv">Dün<b>${$u(r.y)}</b></span><span class="rv">7 gün<b>${$u(r.d7)}</b></span><span class="rv">Toplam<b>${$u(r.total)}</b><i>${fmt(r.buyers)} alıcı${r.refunds?` · ${fmt(r.refunds)} iade`:''}</i></span>${last?`<span class="rl">Son: ${last.nm?last.nm+(last.lv?' · Sv.'+last.lv:''):'misafir'} · ${NM[last.p]||last.p} · ${last.loc!=null?Number(last.loc).toLocaleString('tr-TR')+' '+(last.cur||''):$u(last.usd)}</span>`:(r.sandbox_n?`<span class="rl">Henüz gerçek satış yok · ${fmt(r.sandbox_n)} test satın alma</span>`:'')}`;
+    el.hidden=false}
+  catch(e){if(missing(e)){el.hidden=true}}}
+function stamp(){const s=$('#tvst');if(!s)return;const age=(Date.now()-LAST_OK)/1000,bad=!LAST_OK||age>50;s.className='st'+(bad?' err':'');
+  s.innerHTML=`<i class="dot${bad?' off':''}"></i>${bad?'Bağlantı yok · tekrar deneniyor':'CANLI · 5 sn\'de bir güncellenir'}${LAST_OK?` · son: ${new Date(LAST_OK).toLocaleTimeString('tr-TR')}`:''}`}
+function buildTV(){document.body.classList.add('tvm');
+  $('#app').innerHTML=`<main class="tv">
+    <div class="tvh"><img class="plogo" src="${LOGO}" alt="Spin Gladiators"><h1>Canlı Panel</h1><span class="st" id="tvst"></span><span class="clock" id="tvclk"></span>${modeSeg()}<button class="btn" id="tvfs" title="Tam ekran">⛶ Tam ekran</button></div>
+    <div id="tvwarn" style="min-height:0"></div>
+    <section class="big">
+      <div class="bt hl"><button class="hq" data-h="on" title="Nasıl hesaplanıyor?">?</button><span><i class="dot"></i>Şu an oyunda</span><b id="v_on">–</b><em id="e_on">&nbsp;</em></div>
+      <div class="bt"><button class="hq" data-h="dau" title="Nasıl hesaplanıyor?">?</button><span>Bugün oynayan</span><b id="v_dau">–</b><em id="e_dau">&nbsp;</em></div>
+      <div class="bt"><button class="hq" data-h="new" title="Nasıl hesaplanıyor?">?</button><span>Bugün yeni oyuncu</span><b id="v_new">–</b><em id="e_new">&nbsp;</em></div>
+      <div class="bt"><button class="hq" data-h="mat" title="Nasıl hesaplanıyor?">?</button><span>Bugün maç</span><b id="v_mat">–</b><em id="e_mat">&nbsp;</em></div>
+      <div class="bt"><button class="hq" data-h="rev" title="Nasıl hesaplanıyor?">?</button><span>Bugün satış</span><b id="v_rev">–</b><em id="e_rev">&nbsp;</em></div>
+      <div class="bt"><button class="hq" data-h="gla" title="Nasıl hesaplanıyor?">?</button><span>Toplam gladyatör</span><b id="v_gla">–</b><em id="e_gla">&nbsp;</em></div>
+      <div class="bt"><button class="hq" data-h="gst" title="Nasıl hesaplanıyor?">?</button><span>Misafir oyuncu</span><b id="v_gst">–</b><em id="e_gst">&nbsp;</em></div>
+      <div class="bt"><button class="hq" data-h="ply" title="Nasıl hesaplanıyor?">?</button><span>Oyun süresi / kişi</span><b id="v_ply">–</b><em id="e_ply">&nbsp;</em></div>
+    </section>
+    <section class="tvrow">
+      <div class="tvc"><h2>Saat saat maçlar <small>bugün ve dün aynı saatler</small></h2><div class="hchart" id="tvh"></div></div>
+      <div class="tvcol tvcol1">
+        <div class="tvc" style="min-height:0"><h2>Son olaylar <small id="tvfn"></small><span class="pftot" id="tvpt" hidden></span><label class="fopt"><input type="checkbox" id="tvopen"> girişler</label></h2><ul class="feed" id="tvfeed"></ul><p class="ccsnote" id="tvccn"></p><div class="ccs" id="tvcc"></div></div>
+      </div>
+    </section></main>`;
+  bindMode();$('#tvfs').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else document.documentElement.requestFullscreen().catch(()=>{})};
+  TVB=true;SEEN=new Set()}
+function hourChart(el,h,opt){opt=opt||{};el._hc=[h,opt];const W=Math.max(300,Math.round(el.clientWidth||760)),H=Math.max(140,Math.round(el.clientHeight||230)),L=34,R=8,T=8,B=24;const now=opt.all?99:new Date().getHours();
+  const mx=nice(Math.max(1,...h.map(x=>Math.max(x.m,opt.all?0:x.my))));const bw=(W-L-R)/24,y=v=>T+(H-T-B)*(1-v/mx);
+  let g='';for(let k=0;k<=4;k++){const v=mx*k/4;g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="${css('--grid')}"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${fmt(Math.round(v))}</text>`}
+  h.forEach((x,i)=>{const X=L+i*bw;if(i<=now)g+=`<rect x="${(X+bw*.15).toFixed(1)}" y="${y(x.m).toFixed(1)}" width="${(bw*.7).toFixed(1)}" height="${(H-B-y(x.m)).toFixed(1)}" rx="3" fill="${i===now?css('--s3'):css('--s4')}"><title>${i}:00 · ${opt.all?x.m+' maç':'bugün '+x.m+' · dün '+x.my}</title></rect>`;
+    if(i%3===0)g+=`<text x="${(X+bw/2).toFixed(1)}" y="${H-6}" text-anchor="middle">${String(i).padStart(2,'0')}</text>`});
+  if(!opt.all)g+=`<path d="${h.map((x,i)=>(i?'L':'M')+(L+i*bw+bw/2).toFixed(1)+' '+y(x.my).toFixed(1)).join('')}" fill="none" stroke="${css('--s1')}" stroke-width="2.5" stroke-dasharray="6 4" stroke-linejoin="round"/>`;
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Saat saat maç sayısı, bugün ve dün">${g}</svg>`;
+  const lg=el.parentNode.querySelector('.legend');if(!lg&&!opt.all)el.insertAdjacentHTML('beforebegin',`<div class="legend"><span><i style="background:${css('--s4')}"></i>Bugün</span><span><i style="background:${css('--s3')}"></i>Şu anki saat</span><span><i style="background:${css('--s1')}"></i>Dün (kesik çizgi)</span></div>`)}
+const FTX=f=>{const lv='';/* seviye artık isimden sonra ayrı rozet */switch(f.k){
+  case 'new':return 'Yeni oyuncu katıldı';
+  case 'open':return 'Oyuna girdi 🎮'+lv+(f.pf==='android'?' · Android':f.pf==='web'?' · Web':' · iPhone');
+  case 'tut_done':return 'Öğreticiyi bitirdi';
+  case 'chest':return `${CHEST6[+f.t]||'Bir'} Sandık açtı`+(+f.t>=4?' ✨':'');
+  case 'imp_piece':return 'İmparator Seti koleksiyonunu tamamladı 👑';
+  case 'lvl':return `Seviye ${f.l} oldu ⬆️`;
+  case 'match':return (f.m==='live'?'Canlı düello ':f.m==='fight'?'Arena maçı ':'Düello ')+(f.w==='true'?'kazandı 🏆':(f.m==='fight'?'kaybetti ⚔️':'oynadı ⚔️'))+lv;
+  case 'week_all':return 'Haftalık görevlerin hepsini bitirdi';
+  case 'comeback':return 'Oyuna geri döndü 👋';
+  case 'char_change':return 'Gladyatör değiştirdi';
+  default:return f.k}};
+const NKE=s=>String(s).slice(0,14).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function renderLive(j){if(!TVB)buildTV();
+  $('#tvwarn').innerHTML=LIVE_FALLBACK?`<p class="tvwarn">Canlı veriler ("şu an oyunda", dünle kıyas, son olaylar) için Supabase'de <b>supabase_v25_panel.sql</b> çalıştırılmalı. Şimdilik temel sayılar gösteriliyor.</p>`:'';
+  setNum($('#v_on'),j.online);$('#e_on').innerHTML=j.in_match!=null?`${fmt(j.in_match)} kişi maçta`:'&nbsp;';
+  setNum($('#v_dau'),j.dau);$('#e_dau').innerHTML=j.dau_y_now!=null?`dün bu saatte ${fmt(j.dau_y_now)} ${cmp(j.dau,j.dau_y_now)}`:'&nbsp;';
+  setNum($('#v_new'),j.new);$('#e_new').innerHTML=j.new_y_now!=null?`dün bu saatte ${fmt(j.new_y_now)} ${cmp(j.new,j.new_y_now)}`:'&nbsp;';
+  setNum($('#v_mat'),j.matches);$('#e_mat').innerHTML=j.matches_y_now!=null?`dün bu saatte ${fmt(j.matches_y_now)} ${cmp(j.matches,j.matches_y_now)}`:'&nbsp;';
+  if(j.gladiators!=null){setNum($('#v_gla'),j.gladiators);$('#e_gla').textContent='kayıtlı hesap'}else{$('#v_gla').textContent='–';$('#e_gla').textContent='v27 SQL çalışınca görünür'}if(!$('#v_opn')){}else if(j.opens!=null){setNum($('#v_opn'),j.opens);const pp=j.openers?Math.round(10*j.opens/j.openers)/10:null;const kb=pp!=null?`kişi başı ${String(pp).replace('.',',')}`:'';$('#e_opn').innerHTML=j.opens_y_now!=null?`dün bu saatte ${fmt(j.opens_y_now)} ${cmp(j.opens,j.opens_y_now).replace(/<\/span>$/,kb?` <i style="font-style:normal;opacity:.75">· ${kb}</i></span>`:'</span>')}`:(kb||'&nbsp;')}else{$('#v_opn').textContent='–';$('#e_opn').textContent='v30 SQL çalışınca görünür'}
+  if(j.total!=null&&j.signed!=null){const g=Math.max(0,j.total-j.signed);setNum($('#v_gst'),g);$('#e_gst').textContent=j.total?`tüm cihazlarda %${String(pct(g,j.total)).replace('.',',')}`:'giriş yapmamış cihaz'}else{$('#v_gst').textContent='–';$('#e_gst').innerHTML='&nbsp;'}
+  const pm=j.play_n?Math.round(j.play_sec/j.play_n/60):null;setNum($('#v_ply'),pm,v=>v+' dk');$('#e_ply').innerHTML=pm!=null?`oynayan başına · bugün`:'1.0.9 ile ölçülmeye başlar';
+  {const P=j.platforms,pt=$('#tvpt');if(pt){if(P&&P.total){const T=P.total;pt.innerHTML=`<span style="opacity:.7">Toplam cihaz</span><span class="pfi ios" title="Toplam iOS cihaz">${PF_SVG.ios}<b>${fmt(PFV(T,'ios'))}</b></span><span class="pfi and" title="Toplam Android cihaz">${PF_SVG.android}<b>${fmt(PFV(T,'android'))}</b></span>`;pt.hidden=false}else pt.hidden=true}}
+  {const P=j.platforms,el=$('#tvplat');if(el){if(P){el.innerHTML=`<span class="rh">📱 Cihazlar</span>${PFLINE(P.total,'Toplam',1)}${PFLINE(P.today,'Bugün oynayan')}${PFLINE(P.new,'Bugün yeni')}${PFLINE(P.online,'Şu an')}`;el.hidden=false}else el.hidden=true}}
+  if(j.hourly)hourChart($('#tvh'),j.hourly);else $('#tvh').innerHTML='<p class="muted">v25 SQL çalıştırılınca görünür.</p>';
+  const rp=o=>o&&o.size?pct(o.back,o.size):null;const r1=rp(j.d1_7),r7=rp(j.d7_7),rn=rp(j.d1_now);
+  if($('#tvret'))$('#tvret').innerHTML=j.d1_7?`<div class="${grade('d1',r1)}"><span>Ertesi gün (D1)</span><b>${r1!=null?r1+'%':'–'}</b><em>son 7 gün · hedef %${BENCH.d1[0]}+</em></div>
+    <div class="${grade('d7',r7)}"><span>1 hafta sonra (D7)</span><b>${r7!=null?r7+'%':'–'}</b><em>hedef %${BENCH.d7[0]}+</em></div>
+    <div class="${grade('d1',rn)}"><span>Dün gelenler bugün</span><b>${rn!=null?rn+'%':'–'}</b><em>${j.d1_now?fmt(j.d1_now.back)+' / '+fmt(j.d1_now.size)+' · gün sürüyor':''}</em></div>`:'<p class="muted">v25 SQL çalıştırılınca görünür.</p>';
+  let SHOWOPEN=true;try{SHOWOPEN=localStorage.getItem('sgpanel.open')!=='0'}catch(e){}try{loadBuyFeed()}catch(e){}const fd=(j.feed||[]).filter(f=>SHOWOPEN||f.k!=='open').concat(BUY_FEED).sort((a,b)=>Date.parse(b.at)-Date.parse(a.at));const TO=$('#tvopen');if(TO&&!TO._b){TO._b=1;TO.checked=SHOWOPEN;TO.onchange=()=>{try{localStorage.setItem('sgpanel.open',TO.checked?'1':'0')}catch(e){}if(window.LAST_LIVE)renderLive(window.LAST_LIVE)}}window.LAST_LIVE=j;const FE=$('#tvfeed'),FST=FE?FE.scrollTop:0;$('#tvfeed').innerHTML=fd.length?fd.slice(0,60).map(f=>{const id=f.at+f.k+(f.cc||'');const nw=TV_T&&!SEEN.has(id);SEEN.add(id);
+    return `<li class="${nw?'nw':''}${f.k==='buy'?' buy':''}">${f.pf!==undefined?PFB(f.pf||'?'):''}<span class="fl" title="${f.cc?ccName(f.cc):'Ülke bilinmiyor'}">${FLAG(f.cc)}</span><span class="cn" title="${f.cc?ccName(f.cc):'Ülke bilinmiyor'}">${ccShort(f.cc)}</span>${f.k==='new'&&!f.n?'':`<span class="nk ${f.n?'':'gst'}" title="${f.n?'Oyun içi isim':'İsim bilinmiyor (misafir, eski sürüm)'}">${f.n?NKE(f.n):'Misafir'}</span>`}${f.l&&f.k!=='lvl'?`<span class="lvp">Sv. ${+f.l|0}</span>`:''}<span class="tx">${f.k==='buy'?`💰 <b>${PKN[PKID(f._b.p)]||f._b.p||'Paket'}</b> satın aldı · <em>${BUYAMT(f._b)}</em>${f._b.refund?' <span class="rfb">İADE</span>':''}`:FTX(f)}</span><time>${ago(f.at)}</time></li>`}).join(''):`<li><span class="tx muted">${LIVE_FALLBACK?'v25 SQL çalıştırılınca görünür.':'Son 3 saatte öne çıkan olay yok.'}</span></li>`;
+  if(FE&&FST)FE.scrollTop=FST;/* 5 sn'lik yenilemede kaydırma yeri korunur */setTimeout(()=>document.querySelectorAll('#tvfeed li.nw').forEach(l=>l.classList.remove('nw')),2500);TV_T=1;
+  {/* listede görünen olayların sayısı ve bu olayların ülkelere dağılımı */const sh=fd.slice(0,60),cn={};sh.forEach(f=>{const k=f.cc||'';cn[k]=(cn[k]||0)+1});
+   if($('#tvccn'))$('#tvccn').textContent=sh.length?`Aşağıdaki sayılar yalnızca yukarıdaki son ${sh.length} olayın ülkelere göre dağılımını gösterir; tüm oyuncuları kapsamaz.`:'';
+   if($('#tvfn'))$('#tvfn').textContent=sh.length?`son ${sh.length} olay · ${Object.keys(cn).length} ülke`:'';
+   $('#tvcc').innerHTML=Object.entries(cn).sort((a,b)=>b[1]-a[1]).map(([cc,n])=>`<span title="${cc?ccName(cc):'Ülke bilinmiyor'}: ${n} olay">${FLAG(cc)} ${ccShort(cc)} <b>${fmt(n)}</b></span>`).join('')}
+  stamp()}
+setInterval(()=>{const c=$('#tvclk');if(c)c.textContent=new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});if(MODE==='tv')stamp()},1000);
+setInterval(()=>{if(KEY&&MODE==='tv'&&!document.hidden)loadLive()},5000);
+addEventListener('resize',()=>{clearTimeout(window.__rz);window.__rz=setTimeout(()=>document.querySelectorAll('.hchart').forEach(el=>{if(el._hc)hourChart(el,...el._hc)}),150)});
+
+/* Detaylı mod: üstte canlı şerit (30 sn) */
+async function liveStrip(){const el=$('#lstrip');if(!el||!KEY)return;try{const j=await rpc('analytics_live',{p_key:KEY});
+  el.innerHTML=`<i class="dot"></i><span>Şu an oyunda</span><b>${fmt(j.online)}</b><span class="muted">(${fmt(j.in_match)} maçta)</span><span style="margin-left:14px">Bugün oynayan</span><b>${fmt(j.dau)}</b><span style="margin-left:14px">Bugün yeni</span><b>${fmt(j.new)}</b><span style="margin-left:14px">Bugün maç</span><b>${fmt(j.matches)}</b><span class="muted" style="margin-left:auto">${new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit',second:'2-digit'})}</span>`;el.hidden=false}
+  catch(e){el.hidden=true}}
+setInterval(()=>{if(KEY&&MODE!=='tv'&&!document.hidden)liveStrip()},30000);
+
+/* Detaylı mod: yeni kartlar */
+function extraHTML(j){const t=j.totals||{},daily=j.daily||[],coh=j.cohorts||[],fun=j.funnel||[];
+  const avgC=k=>{let a=0,b=0;coh.forEach(c=>{if(c[k]!=null){a+=c[k];b+=c.size}});return b?pct(a,b):null};
+  const l7=daily.slice(-8,-1),dauAvg=l7.length?l7.reduce((a,d)=>a+(+d.dau||0),0)/l7.length:0,stick=t.mau?Math.round(1000*dauAvg/t.mau)/10:null;
+  const s=j.sess||{},play=s.pd?Math.round(s.sec/s.pd/60):null;
+  const mt=daily.reduce((a,d)=>a+(+d.matches||0),0),pdd=daily.reduce((a,d)=>a+(+d.dau||0),0),mpd=pdd?Math.round(10*mt/pdd)/10:null;
+  const f0=(fun[0]||{}).n||0,tu=(fun.find(f=>f.k==='tut_done')||{}).n,tut=f0&&tu!=null?pct(tu,f0):null;
+  const sc=(k,lbl,v,unit,sub)=>{const g=grade(k,v);return `<div class="sc ${g}"><span>${lbl}${g!=='na'?`<i>${GL[g]}</i>`:''}</span><b>${v!=null?v+unit:'–'}</b><em>${sub}</em></div>`};
+  return `<section class="card"><h2>Tutar mı? karnesi</h2><p class="sub">Seçili dönemin değerleri, hybrid-casual mobil oyunlar için 2026 sektör hedefleriyle karşılaştırılır (Sensor Tower, GameAnalytics). Kesin kural değil, yön gösterir. Retention en önemli göstergedir; az oyuncuda (günde 50'nin altında kurulum) sayılar çok oynak olur.</p>
+      <div class="score">${sc('d1','D1 retention',avgC('d1'),'%',`hedef %${BENCH.d1[0]}+ · orta %${BENCH.d1[1]}`)}${sc('d7','D7 retention',avgC('d7'),'%',`hedef %${BENCH.d7[0]}+ · orta %${BENCH.d7[1]}`)}${sc('d30','D30 retention',avgC('d30'),'%',`hedef %${BENCH.d30[0]}+ · orta %${BENCH.d30[1]}`)}
+      ${sc('stick','Yapışkanlık (DAU/MAU)',stick,'%',`her gün dönenlerin payı · hedef %${BENCH.stick[0]}+`)}${sc('play','Günlük oyun süresi',play,' dk',`oynayan başına · hedef ${BENCH.play[0]}+ dk`)}${sc('mpd','Günlük maç / oyuncu',mpd,'',`hedef ${BENCH.mpd[0]}+`)}${sc('tut','Öğreticiyi bitiren',tut,'%',`kuranların · hedef %${BENCH.tut[0]}+`)}</div></section>
+    <section class="grid">
+      <div class="card"><h2>Ülkeler</h2><p class="sub">Dönemde oynayan cihazlar · telefonun bölge ayarına göre</p><p class="sub ccnote" id="x1n">ⓘ Ülke verileri 1.0.9 güncellemesiyle 14 Kasım 2026 tarihinden itibaren toplanıyor; daha eski sürümdeki oyuncular burada görünmez.</p><div id="x1"></div></div>
+      <div class="card"><h2>Gladyatör tercihleri</h2><p class="sub">Dönemde oynayanların son seçtiği gladyatör</p><div id="x2"></div></div>
+    </section>
+    <section class="card"><h2>Saatlere göre oyun</h2><p class="sub">Türkiye saatiyle, dönem boyunca o saatte oynanan maç · reklam ve bildirim saatini seçmek için</p><div id="x3"></div></section>
+    <section class="grid">
+      <div class="card"><h2>Özellik kullanımı</h2><p class="sub">Dönemde oynayanların yüzde kaçı kullandı (kullanım sayısı)</p><div id="x4"></div></div>
+      <div class="card"><h2>Performans (FPS)</h2><p class="sub">Maç başına ölçülen kare hızı · donma ve ısınma takibi</p><div id="x5"></div></div>
+    </section>
+    <section class="grid">
+      <div class="card"><h2>Oyun süresi ve ekonomi</h2><p class="sub">Dönem içinde</p><div id="x6"></div></div>
+      <div class="card"><h2>Joystick memnuniyeti</h2><p class="sub">İlk maç sonunda sorulan soruya cevaplar</p><div id="x7"></div></div>
+    </section>`}
+function extraDraw(j){const t=j.totals||{},act=t.active_period||t.mau||1;
+  hbars($('#x1'),(j.countries||[]).map(c=>({k:FLAG(c.cc)+' '+ccShort(c.cc),t:ccName(c.cc),v:c.n,sm:pct(c.n,act)+'%'})));
+  const ch=j.chars||[],cs=ch.reduce((a,c)=>a+c.n,0);hbars($('#x2'),ch.map(c=>({k:CHN[c.c]||c.c,v:c.n,sm:cs?pct(c.n,cs)+'%':''})),{color:'--s2'});
+  const hs=j.hours||[];const H24=[...Array(24)].map((_,h)=>(hs.find(x=>x.h===h)||{m:0}).m);
+  $('#x3').innerHTML='<div class="hchart" id="x3c" style="min-height:0"></div>';hourChart($('#x3c'),H24.map(m=>({m,my:0})),{all:1});
+  hbars($('#x4'),(j.feats||[]).sort((a,b)=>b.u-a.u).map(f=>({k:FEATN[f.k]||f.k,v:f.u,lbl:pct(f.u,act)+'%',sm:'('+fmt(f.n)+')'})),{max:act,color:'--s3'});
+  const p=j.perf||{};$('#x5').innerHTML=p.n?`<div class="kv"><div><span>Ort. FPS</span><b>${p.fps}</b></div><div><span>En kötü %10</span><b>${p.p10}</b></div><div><span>40 FPS altı maç</span><b>${p.slow}%</b></div><div><span>Düşük grafik</span><b>${p.lo}%</b></div></div>
+    ${(p.devs||[]).length?`<table class="tbl"><thead><tr><th>En yavaş cihazlar</th><th>Maç</th><th>Ort. FPS</th></tr></thead><tbody>${p.devs.map(d=>`<tr><td>${devName(d.d)}</td><td>${fmt(d.n)}</td><td>${d.fps}</td></tr>`).join('')}</tbody></table>`:''}`:'<p class="muted">1.0.9 ile ölçülmeye başlar.</p>';
+  const s=j.sess||{},g=j.gold||{};$('#x6').innerHTML=`<div class="kv"><div><span>Ort. oturum</span><b>${s.n?Math.round(s.sec/s.n/60)+' dk':'–'}</b></div><div><span>Günlük süre / kişi</span><b>${s.pd?Math.round(s.sec/s.pd/60)+' dk':'–'}</b></div><div><span>Toplam oyun</span><b>${s.sec?fmt(Math.round(s.sec/3600))+' sa':'–'}</b></div><div><span>Altın (ortanca)</span><b>${g.med!=null?fmt(Math.round(g.med)):'–'}</b></div></div><p class="sub" style="margin:0">Altın ortancası sürekli artıyorsa oyuncular harcayacak şey bulamıyor demektir (enflasyon). Market fiyatları buna göre ayarlanabilir.</p>`;
+  const jy=j.joy||{};$('#x7').innerHTML=jy.n?`<div class="kv"><div><span>Cevaplayan</span><b>${fmt(jy.n)}</b></div><div><span>Memnun</span><b>${pct(jy.ok,jy.n)}%</b></div><div><span>Kapattı</span><b>${pct(jy.n-jy.ok,jy.n)}%</b></div><div><span>Maçta kullandı</span><b>${pct(jy.used,jy.n)}%</b></div></div>`:'<p class="muted">1.0.9 ile gelir.</p>'}
+
+document.body.classList.toggle('tvm',MODE==='tv');if(MODE==='tv')wake(true);
+load();setInterval(()=>{if(KEY&&MODE!=='tv'&&!document.hidden&&$('main'))load()},120000);
+
+/* kartlardaki ? simgesi: hesaplama açıklaması */
+const HELP={"on": ["Şu an oyunda", "Son 2,5 dakika içinde oyundan canlılık sinyali gelen cihaz sayısı. Oyun açıkken her dakika (maça girip çıkınca hemen) sinyal gönderir.", "Alttaki “X kişi maçta”: bu cihazlardan o an bir maçın içinde olanlar.", "Oyunu kapatan oyuncu en geç 2,5 dakika sonra sayıdan düşer. Botlar sayılmaz."], "dau": ["Bugün oynayan", "Bugün (Türkiye saatiyle 00:00'dan beri) oyunu en az bir kez açan farklı cihaz sayısı. Aynı cihaz gün içinde 10 kez açsa da 1 sayılır.", "“Dün bu saatte”: dün aynı saate kadar oynayan cihaz sayısı; yüzde değişim buna göre.", "Cihaz bazlıdır: bir kişinin iPhone'u ve iPad'i 2 sayılır. Botlar sayılmaz."], "new": ["Bugün yeni oyuncu", "Oyunu bugün ilk kez açan cihaz sayısı (analitik kaydına bugün ilk kez giren cihazlar).", "Oyunu silip yeniden yükleyen oyuncu, cihaz kimliği sıfırlandığı için genelde yeniden “yeni oyuncu” sayılır.", "“Dün bu saatte”: dün aynı saate kadar gelen yeni oyuncu sayısı."], "mat": ["Bugün maç", "Bugün biten tüm maçların sayısı: bot maçları (Savaş), düellolar, Live Arena ve arena maçları dahil.", "Her maç bittiğinde oyun bir “maç” olayı gönderir; olaylar en geç 45 saniye içinde toplu iletilir.", "“Dün bu saatte”: dün aynı saate kadar oynanan maç sayısı. Botların kendi maçları sayılmaz."], "tot": ["Toplam oyuncu", "Analitik sistemi kurulduğundan beri oyunu en az bir kez açmış cihaz sayısı. Misafir olarak oynayanlar dahil.", "Alttaki “X hesapla giriş yaptı”: bu cihazlardan Google veya Apple hesabıyla giriş yapılmış olanlar.", "Cihaz bazlıdır: aynı kişinin iki cihazı 2 sayılır, oyunu silip yeniden yükleyen genelde yeniden sayılır. Bu yüzden “Toplam gladyatör”den yüksektir."], "gla": ["Toplam gladyatör", "Google veya Apple ile hesap açmış gerçek oyuncu sayısı (veritabanındaki hesaplar). Her kişi bir kez sayılır, kaç cihazda oynadığı fark etmez.", "Hesap açmadan misafir oynayanlar burada yoktur.", "Sıralamadaki botlar hesap olmadığı için sayılmaz."], "ply": ["Oyun süresi / kişi", "Bugün biten oturumların toplam süresi ÷ bugün oturum bitiren farklı cihaz sayısı.", "Oturum, oyun açılınca başlar; oyun kapatılınca ya da arka plana atılınca biter.", "Örnek: 100 oyuncu toplam 1.000 dakika oynadıysa kişi başı 10 dk görünür."], "inst": ["Kurulum", "Seçili tarih aralığında oyunu ilk kez açan cihaz sayısı (yeni kurulum).", "Alttaki “toplam”: analitik kurulduğundan beri tüm kurulumlar.", "Silip yeniden yükleme genelde yeni kurulum sayılır."], "act": ["Aktif oyuncu", "Seçili tarih aralığında oyunu en az bir kez açan farklı cihaz sayısı.", "“Günlük ort.”: dönemdeki günlerin “bugün oynayan” sayılarının ortalaması (ortalama DAU)."], "dmat": ["Maç", "Seçili tarih aralığında biten tüm maçlar: bot maçları, düellolar, Live Arena ve arena maçları.", "“Oyuncu başı”: maç sayısı ÷ dönemde maç oynayan cihaz sayısı."], "ses": ["Oturum", "Seçili tarih aralığında oyunun kaç kez açıldığı (yeni oturum sayısı).", "30 dakikadan uzun arka planda kalıp geri dönmek de yeni oturum sayılır.", "“Günlük ort.”: oturum sayısı ÷ dönemdeki gün sayısı."], "d1": ["Ort. D1 retention", "D1: oyunu bir gün yükleyenlerin kaçta kaçının ertesi gün tekrar açtığı. Seçili dönemdeki kurulum günlerinin ortalamasıdır.", "D7 ve D30: aynı hesap 7 ve 30 gün sonrası için.", "Henüz o güne ulaşmamış kurulum günleri ortalamaya katılmaz."], "gst": ["Misafir oyuncu", "Oyunu en az bir kez açmış ama hiç Google veya Apple hesabıyla giriş yapmamış cihaz sayısı (tüm zamanlar).", "Toplam cihaz − hesapla giriş yapılmış cihaz. Misafirken sonradan giriş yapan cihaz artık misafir sayılmaz.", "Cihaz bazlıdır: aynı kişinin iki cihazı 2 sayılır. Sıralamadaki botlar dahil değildir."], "dgst": ["Misafir oyuncu", "Oyunu en az bir kez açmış ama hiç Google veya Apple hesabıyla giriş yapmamış cihaz sayısı (tüm zamanlar, tarih aralığından etkilenmez).", "Alttaki “dönemde oynayan”: seçili tarih aralığında oynayıp giriş yapmamış cihazlar (Aktif oyuncu − Giriş yapan).", "Cihaz bazlıdır. Sıralamadaki botlar dahil değildir."], "dgla": ["Toplam gladyatör", "Google veya Apple ile hesap açmış gerçek oyuncu sayısı (tüm zamanlar). Her kişi bir kez sayılır.", "Misafirler ve botlar dahil değildir. Tarih aralığından etkilenmez."], "sig": ["Giriş yapan", "Seçili tarih aralığında oynayan cihazlardan Google veya Apple hesabıyla giriş yapılmış olanların sayısı.", "Alttaki yüzde: aktif oyuncuların kaçta kaçının hesapla giriş yaptığı. Kalanlar misafir olarak oynuyor."], "rev": ["Bugün satış", "Bugün (Türkiye saatiyle 00:00'dan beri) gerçek uygulama içi satın almalardan gelen toplam tutar, dolar olarak. İadeler düşülür; test (sandbox) satın almaları sayılmaz.", "Tutar mağaza (Apple/Google) kesintisi öncesi brüt fiyattır; oyuncu kendi para biriminde ödese de dolar karşılığı toplanır.", "Alttaki “X satış”: bugünkü satın alma adedi. “Dün”: dünün gün boyu toplam satışı. 30 saniyede bir güncellenir."], "opn": ["Bugün giriş", "Bugün (Türkiye saatiyle 00:00'dan beri) oyuna yapılan toplam giriş sayısı. Aynı kişi gün içinde 5 kez girerse 5 sayılır.", "Giriş: oyunun açılması ya da oyundan 30 dakikadan uzun süre çıkıp geri dönülmesi. Kısa süreli uygulama değiştirmeler sayılmaz.", "“Dün bu saatte”: dün aynı saate kadarki giriş sayısı. “Kişi başı”: bugün giren her oyuncunun ortalama giriş sayısı. Botlar sayılmaz."]};
+document.addEventListener('click',e=>{const q=e.target.closest('.hq');if(q){e.preventDefault();e.stopPropagation();const h=HELP[q.dataset.h];if(!h)return;let m=document.getElementById('hqm');if(!m){m=document.createElement('div');m.id='hqm';m.innerHTML='<div class="hqbox" role="dialog"><button class="hqx" aria-label="Kapat">×</button><h3></h3><div class="hqtx"></div></div>';document.body.appendChild(m);m.addEventListener('click',ev=>{if(ev.target===m||ev.target.closest('.hqx'))m.classList.remove('on')})}m.querySelector('h3').textContent=h[0];m.querySelector('.hqtx').innerHTML=h.slice(1).map(p=>'<p>'+p+'</p>').join('');m.classList.add('on');return}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const m=document.getElementById('hqm');if(m)m.classList.remove('on')}});
 /* ================= ADMİN PANELİ (Supabase v51: adm_*) =================
    Ayrı şifre (yalnızca sunucuda özeti var). Ban / ban kaldırma, uyarı, ekrana mesaj, hediye (altın / eşya / seviye). */
 (function(){
@@ -262,9 +617,9 @@ let AK='';try{AK=sessionStorage.getItem('sgadm.key')||''}catch(e){}
 let TAB='find',NICK='';
 
 const css=document.createElement('style');css.textContent=`
-#admBtn{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;border:0;border-radius:999px;padding:11px 18px;font:600 14px inherit;font-family:inherit;background:#1b1a18;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.3);cursor:pointer}
-:root[data-theme="dark"] #admBtn{background:#f0efec;color:#141312}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #admBtn{background:#f0efec;color:#141312}}
+#admBtn{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;border:1px solid #f3cf7a;border-radius:999px;padding:11px 18px;font:600 14px inherit;font-family:inherit;background:linear-gradient(#f3cf7a,#c4801f);color:#2a1606;box-shadow:0 6px 18px rgba(0,0,0,.3);cursor:pointer}
+
+
 #adm{position:fixed;inset:0;z-index:60;background:var(--bg);overflow:auto;padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
 #adm[hidden]{display:none}
 #adm .ah{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(12px + env(safe-area-inset-top,0px)) 16px 12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
