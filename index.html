@@ -711,6 +711,7 @@ const css=document.createElement('style');css.textContent=`
 #adm .lg:hover{border-color:rgba(232,190,110,.3)}
 #adm .lg time{font-variant-numeric:tabular-nums;color:#e8cf9c;font-size:16px;padding-top:1px}
 #adm .lg .ac{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:4px 9px;border-radius:8px;font-size:13px;font-weight:700;letter-spacing:.3px;white-space:nowrap}
+#adm .ac.lvlup{background:rgba(67,209,138,.13);color:#7be3ad}#adm .ac.lvldn{background:rgba(255,106,90,.15);color:#ff8f82}
 #adm .ac.tro{background:rgba(255,194,58,.15);color:#ffd36b}
 #adm .ac.gift,#adm .ac.cgift{background:rgba(67,209,138,.13);color:#7be3ad}
 #adm .ac.msg,#adm .ac.cmsg{background:rgba(74,163,255,.14);color:#8cc4ff}
@@ -802,13 +803,25 @@ function vMsg(){q('#admB').innerHTML=`<div class="box"><h2>Ekrana mesaj / uyarı
     q('#mGo').disabled=true;try{const j=await call('adm_message',{p_target:t,p_body:body,p_kind:MK});out(r,true,j.msg);q('#mB').value=''}catch(e){out(r,false,e.message)}q('#mGo').disabled=false}}
 
 /* ---------- seviye ---------- */
-function vLvl(){q('#admB').innerHTML=`<div class="box"><h2>Seviye yükselt</h2><p class="sub">Oyuncunun seviyesine eklenir (en fazla seviye 60). Oyunu açtığında uygulanır.</p>
-   ${nickField('lN')}<label for="lV">Kaç seviye eklensin?</label><input id="lV" type="number" min="1" max="59" value="1">
-   <label for="lM">Mesaj (isteğe bağlı)</label><input id="lM" type="text" maxlength="80" placeholder="ör. Etkinlik ödülü">
-   <button class="go" id="lGo">Seviye ekle</button><div id="lR"></div></div>`;
-  q('#lGo').onclick=async()=>{const r=q('#lR'),t=nickVal('lN'),n=Math.floor(+q('#lV').value||0);if(!t)return out(r,false,'Oyuncu adını yaz');if(n<1)return out(r,false,'Seviye sayısını yaz');
-    if(!confirm(t+' adlı oyuncuya +'+n+' seviye eklensin mi?'))return;
-    q('#lGo').disabled=true;try{const j=await call('adm_gift',{p_target:t,p_gold:0,p_item:null,p_count:1,p_levels:n,p_note:q('#lM').value.trim()||null});out(r,true,'+'+n+' seviye gönderildi')}catch(e){out(r,false,e.message)}q('#lGo').disabled=false}}
+let LD='up',LPK=null,LPT=0;
+function vLvl(){q('#admB').innerHTML=`<div class="box"><h2>Seviye değiştir</h2><p class="sub">Oyuncu oyunu açtığında uygulanır. Seviye 1 ile 60 arasında kalır.</p>
+   ${nickField('lN')}<label>İşlem</label><div class="chips"><button data-ld="up" aria-pressed="${LD==='up'}">⬆️ Yükselt</button><button data-ld="dn" aria-pressed="${LD==='dn'}">⬇️ Düşür</button></div>
+   <label for="lV">Kaç seviye ${LD==='up'?'eklensin':'düşürülsün'}?</label><input id="lV" type="number" min="1" max="59" value="1">
+   <div id="lP"></div>
+   <label for="lM">Mesaj (isteğe bağlı, hediye kutusunda görünür)</label><input id="lM" type="text" maxlength="80" placeholder="${LD==='up'?'ör. Etkinlik ödülü':'ör. Hatalı yükseltme düzeltildi'}">
+   <button class="go ${LD==='dn'?'red':''}" id="lGo">${LD==='up'?'⬆️ Seviye yükselt':'⬇️ Seviye düşür'}</button><div id="lR"></div></div>`;
+  qa('#adm [data-ld]').forEach(b=>b.onclick=()=>{NICK=(q('#lN').value||'').trim();const v=q('#lV').value;LD=b.dataset.ld;vLvl();q('#lV').value=v;prev()});
+  const nv=()=>{const n=Math.floor(+q('#lV').value||0);return LD==='up'?n:-n};
+  const prev=()=>{const P=q('#lP');if(!P)return;if(!LPK||LPK.err){P.innerHTML=LPK&&LPK.err?`<div class="sum">${esc(LPK.err)}</div>`:'';return}
+    const cur=LPK.lvl|0,d=nv(),to=Math.max(1,Math.min(60,cur+d));
+    P.innerHTML=`<div class="sum"><b>${esc(LPK.name)}</b> · şu an <b>Sv. ${cur}</b> → yeni seviye <b style="font-size:1.25em;color:${to>cur?'#7be3ad':to<cur?'#ff8f82':'inherit'}">Sv. ${to}</b>${to===cur&&d?' <span class="muted">(değişmez)</span>':''}${cur+d>60?' <span class="muted">(en fazla 60)</span>':cur+d<1&&d?' <span class="muted">(en az 1)</span>':''}</div>`};
+  const peek=()=>{clearTimeout(LPT);const t=(q('#lN').value||'').trim();if(!t){LPK=null;prev();return}
+    LPT=setTimeout(async()=>{try{const j=await call('adm_lvl_peek',{p_target:t});if((q('#lN').value||'').trim()!==t)return;LPK={name:j.name,lvl:j.lvl}}catch(e){LPK={err:/adm_lvl_peek|admin fonksiyon/.test(e.message)?'Önizleme için supabase_v52_admin_ulke_gecmis.sql çalıştırılmalı':e.message||'Oyuncu bulunamadı'}}prev()},350)};
+  q('#lN').oninput=peek;q('#lV').oninput=prev;if((q('#lN').value||'').trim())peek();else{LPK=null;prev()}
+  q('#lGo').onclick=async()=>{const r=q('#lR'),t=nickVal('lN'),d=nv();if(!t)return out(r,false,'Oyuncu adını yaz');if(!d||Math.abs(d)>59)return out(r,false,'Seviye sayısını yaz (1-59)');
+    const to=LPK&&!LPK.err?Math.max(1,Math.min(60,(LPK.lvl|0)+d)):null;
+    if(!confirm(t+' adlı oyuncunun seviyesi '+(to?'Sv. '+LPK.lvl+' → Sv. '+to+' olsun mu?':(d>0?'+':'')+d+' değiştirilsin mi?')))return;
+    q('#lGo').disabled=true;try{const j=await call('adm_level',{p_target:t,p_delta:d,p_note:q('#lM').value.trim()||null});out(r,true,j.msg);if(j.to)LPK={name:LPK&&LPK.name||t,lvl:j.to};prev()}catch(e){out(r,false,/adm_level|admin fonksiyon/.test(e.message)?'Bu işlem için Supabase\'de supabase_v52_admin_ulke_gecmis.sql çalıştırılmalı.':e.message)}q('#lGo').disabled=false}}
 
 /* ---------- kupa ---------- */
 function vTro(){q('#admB').innerHTML=`<div class="box"><h2>Kupa gönder</h2><p class="sub">Oyuncu oyunu açtığında hediye kutusu olarak gelir ve kupaları artar; haftalık ve aylık sıralamaya da yansır.</p>
@@ -867,10 +880,10 @@ async function vBulk(){const B=q('#admB');
   catch(e){const L=q('#bcL');if(L)out(L,false,/admin fonksiyon|adm_countries|PGRST/.test(e.message)?'Bu sekme için Supabase\'de supabase_v52_admin_ulke_gecmis.sql çalıştırılmalı.':e.message)}}
 
 /* ---------- geçmiş ---------- */
-const ACT={tro:['🏆','Kupa'],gift:['🎁','Hediye'],cgift:['🌍','Toplu hediye'],msg:['💬','Mesaj'],cmsg:['🌍','Toplu mesaj'],warn:['⚠️','Uyarı'],ban:['⛔','Ban'],unban:['✅','Ban kaldırıldı']};
+const ACT={lvlup:['⬆️','Seviye +'],lvldn:['⬇️','Seviye −'],tro:['🏆','Kupa'],gift:['🎁','Hediye'],cgift:['🌍','Toplu hediye'],msg:['💬','Mesaj'],cmsg:['🌍','Toplu mesaj'],warn:['⚠️','Uyarı'],ban:['⛔','Ban'],unban:['✅','Ban kaldırıldı']};
 let LGF='all',LGQ='',LGR=null;
 const LGT=[['all','Tümü'],['gift','Hediye'],['ban','Ban']];
-const lgk=a=>a==='cgift'||a==='tro'?'gift':a==='cmsg'?'msg':a==='unban'?'ban':a;
+const lgk=a=>a==='cgift'||a==='tro'||a==='lvlup'?'gift':a==='cmsg'?'msg':a==='unban'?'ban':a;
 function lgDraw(){const r=q('#lgR');if(!r||!LGR)return;const Q=LGQ.toLocaleLowerCase('tr-TR');
   const rows=LGR.filter(x=>(LGF==='all'||lgk(x.action)===LGF)&&(!Q||((x.target||'')+' '+(x.detail||'')).toLocaleLowerCase('tr-TR').includes(Q)));
   if(!rows.length){r.innerHTML='<p class="muted" style="margin-top:14px">Kayıt yok.</p>';return}
