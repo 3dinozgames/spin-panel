@@ -617,7 +617,7 @@ let AK='';try{AK=sessionStorage.getItem('sgadm.key')||''}catch(e){}
 let TAB='find',NICK='';
 
 const css=document.createElement('style');css.textContent=`
-#admBtn{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;border:1px solid #f3cf7a;border-radius:999px;padding:11px 18px;font:600 14px inherit;font-family:inherit;background:linear-gradient(#f3cf7a,#c4801f);color:#2a1606;box-shadow:0 6px 18px rgba(0,0,0,.3);cursor:pointer}
+#admBtn{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;width:52px;height:52px;padding:0;display:flex;align-items:center;justify-content:center;border:1px solid #f3cf7a;border-radius:50%;font-size:24px;line-height:1;background:linear-gradient(#f3cf7a,#c4801f);box-shadow:0 6px 18px rgba(0,0,0,.45);cursor:pointer}#admBtn[hidden]{display:none}
 
 
 #adm{position:fixed;inset:0;z-index:60;background:var(--bg);overflow:auto;padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
@@ -667,7 +667,7 @@ const css=document.createElement('style');css.textContent=`
 `;document.head.appendChild(css);
 
 const root=document.createElement('div');root.id='adm';root.hidden=true;document.body.appendChild(root);
-const btn=document.createElement('button');btn.id='admBtn';btn.type='button';btn.textContent='🛡️ Admin';btn.onclick=()=>{root.hidden=false;draw()};document.body.appendChild(btn);
+const btn=document.createElement('button');btn.id='admBtn';btn.type='button';btn.textContent='🛡️';btn.title='Admin';btn.setAttribute('aria-label','Admin');btn.hidden=true;btn.onclick=()=>{root.hidden=false;draw()};document.body.appendChild(btn);function admVis(){const app=document.getElementById('app');const ok=!!(typeof KEY!=='undefined'&&KEY&&app&&app.children.length&&!app.querySelector('.gate'));btn.hidden=!ok;if(!ok&&!root.hidden)root.hidden=true}admVis();setInterval(admVis,700);
 
 async function call(fn,args){const r=await fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(Object.assign({p_key:AK},args||{}))});
   let j=null;try{j=await r.json()}catch(e){}
