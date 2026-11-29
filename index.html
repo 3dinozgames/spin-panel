@@ -711,6 +711,7 @@ const css=document.createElement('style');css.textContent=`
 #adm .lg:hover{border-color:rgba(232,190,110,.3)}
 #adm .lg time{font-variant-numeric:tabular-nums;color:#e8cf9c;font-size:16px;padding-top:1px}
 #adm .lg .ac{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:4px 9px;border-radius:8px;font-size:13px;font-weight:700;letter-spacing:.3px;white-space:nowrap}
+#adm .ac.tro{background:rgba(255,194,58,.15);color:#ffd36b}
 #adm .ac.gift,#adm .ac.cgift{background:rgba(67,209,138,.13);color:#7be3ad}
 #adm .ac.msg,#adm .ac.cmsg{background:rgba(74,163,255,.14);color:#8cc4ff}
 #adm .ac.warn{background:rgba(255,194,58,.15);color:#ffd36b}
@@ -747,12 +748,12 @@ function gate(m){root.innerHTML=HEAD('Spin Gladiators')+`
   q('#admGo').onclick=go;q('#admK').onkeydown=e=>{if(e.key==='Enter')go()};setTimeout(()=>{const i=q('#admK');i&&i.focus()},50)}
 function bindClose(){qa('#adm [data-close]').forEach(b=>b.onclick=()=>{root.hidden=true})}
 
-const TABS=[['find','🔎','Oyuncu bul'],['gift','🎁','Hediye'],['msg','💬','Mesaj / Uyarı'],['bulk','🌍','Ülkeye toplu'],['lvl','⬆️','Seviye'],['ban','⛔','Banla'],['bans','📋','Banlılar'],['log','🕘','Geçmiş']];
+const TABS=[['find','🔎','Oyuncu bul'],['gift','🎁','Hediye'],['msg','💬','Mesaj / Uyarı'],['bulk','🌍','Ülkeye toplu'],['lvl','⬆️','Seviye'],['tro','🏆','Kupa'],['ban','⛔','Banla'],['bans','📋','Banlılar'],['log','🕘','Geçmiş']];
 function draw(){if(!AK)return gate();
   root.innerHTML=HEAD('Hediye · mesaj · uyarı · ban · seviye','<button class="go ghost sm" id="admOut">Çıkış</button>',`<div class="tabs">${TABS.map(([k,i,t])=>`<button data-t="${k}" aria-pressed="${TAB===k}"><i>${i}</i>${t}</button>`).join('')}</div>`)+`<div class="body" id="admB"></div>`;
   bindClose();q('#admOut').onclick=()=>{AK='';try{sessionStorage.removeItem('sgadm.key')}catch(e){}gate()};
   qa('#adm .tabs [data-t]').forEach(b=>b.onclick=()=>{TAB=b.dataset.t;draw()});
-  ({find:vFind,gift:vGift,msg:vMsg,bulk:vBulk,lvl:vLvl,ban:vBan,bans:vBans,log:vLog})[TAB]()}
+  ({find:vFind,gift:vGift,msg:vMsg,bulk:vBulk,lvl:vLvl,tro:vTro,ban:vBan,bans:vBans,log:vLog})[TAB]()}
 const nickField=(id,all)=>`<label for="${id}">Oyuncu adı (nick)</label><input id="${id}" type="text" placeholder="ör. Ege" value="${esc(NICK)}" autocomplete="off">${all?`<div class="note"><label style="display:inline;font-weight:500"><input type="checkbox" id="${id}All"> Herkese gönder</label> · ${all}</div>`:''}`;
 const nickVal=id=>{const all=q('#'+id+'All');if(all&&all.checked)return '*';const v=(q('#'+id).value||'').trim();NICK=v;return v};
 
@@ -809,6 +810,15 @@ function vLvl(){q('#admB').innerHTML=`<div class="box"><h2>Seviye yükselt</h2><
     if(!confirm(t+' adlı oyuncuya +'+n+' seviye eklensin mi?'))return;
     q('#lGo').disabled=true;try{const j=await call('adm_gift',{p_target:t,p_gold:0,p_item:null,p_count:1,p_levels:n,p_note:q('#lM').value.trim()||null});out(r,true,'+'+n+' seviye gönderildi')}catch(e){out(r,false,e.message)}q('#lGo').disabled=false}}
 
+/* ---------- kupa ---------- */
+function vTro(){q('#admB').innerHTML=`<div class="box"><h2>Kupa gönder</h2><p class="sub">Oyuncu oyunu açtığında hediye kutusu olarak gelir ve kupaları artar; haftalık ve aylık sıralamaya da yansır.</p>
+   ${nickField('tN')}<label for="tV">Kaç kupa?</label><input id="tV" type="number" min="1" max="10000" placeholder="ör. 250"><div class="note">1 ile 10.000 arası</div>
+   <label for="tM">Mesaj (isteğe bağlı, hediye kutusunda görünür)</label><input id="tM" type="text" maxlength="80" placeholder="ör. Turnuva birinciliği ödülü">
+   <button class="go" id="tGo">🏆 Kupa gönder</button><div id="tR"></div></div>`;
+  q('#tGo').onclick=async()=>{const r=q('#tR'),t=nickVal('tN'),n=Math.floor(+q('#tV').value||0);if(!t)return out(r,false,'Oyuncu adını yaz');if(n<1||n>10000)return out(r,false,'Kupa sayısını yaz (1-10.000)');
+    if(!confirm(t+' adlı oyuncuya '+n.toLocaleString('tr-TR')+' kupa gönderilsin mi?'))return;
+    q('#tGo').disabled=true;try{const j=await call('adm_trophy',{p_target:t,p_n:n,p_note:q('#tM').value.trim()||null});out(r,true,j.msg)}catch(e){out(r,false,/adm_trophy|admin fonksiyon/.test(e.message)?'Bu sekme için Supabase\'de supabase_v52_admin_ulke_gecmis.sql çalıştırılmalı.':e.message)}q('#tGo').disabled=false}}
+
 /* ---------- ban ---------- */
 function vBan(){q('#admB').innerHTML=`<div class="box"><h2>Oyuncuyu banla</h2><p class="sub">Oyuncunun oturumu kapanır, sıralamadan düşer ve tekrar giriş yapamaz. Yazdığın neden ekranında görünür.</p>
    ${nickField('bN')}<label for="bR">Ban nedeni (oyuncu görür)</label><textarea id="bR" maxlength="200" placeholder="ör. Hile kullanımı tespit edildi."></textarea><div class="note">En fazla 200 karakter · Banı "Banlılar" sekmesinden kaldırabilirsin.</div>
@@ -857,10 +867,10 @@ async function vBulk(){const B=q('#admB');
   catch(e){const L=q('#bcL');if(L)out(L,false,/admin fonksiyon|adm_countries|PGRST/.test(e.message)?'Bu sekme için Supabase\'de supabase_v52_admin_ulke_gecmis.sql çalıştırılmalı.':e.message)}}
 
 /* ---------- geçmiş ---------- */
-const ACT={gift:['🎁','Hediye'],cgift:['🌍','Toplu hediye'],msg:['💬','Mesaj'],cmsg:['🌍','Toplu mesaj'],warn:['⚠️','Uyarı'],ban:['⛔','Ban'],unban:['✅','Ban kaldırıldı']};
+const ACT={tro:['🏆','Kupa'],gift:['🎁','Hediye'],cgift:['🌍','Toplu hediye'],msg:['💬','Mesaj'],cmsg:['🌍','Toplu mesaj'],warn:['⚠️','Uyarı'],ban:['⛔','Ban'],unban:['✅','Ban kaldırıldı']};
 let LGF='all',LGQ='',LGR=null;
-const LGT=[['all','Tümü'],['gift','Hediye'],['msg','Mesaj'],['warn','Uyarı'],['ban','Ban']];
-const lgk=a=>a==='cgift'?'gift':a==='cmsg'?'msg':a==='unban'?'ban':a;
+const LGT=[['all','Tümü'],['gift','Hediye'],['ban','Ban']];
+const lgk=a=>a==='cgift'||a==='tro'?'gift':a==='cmsg'?'msg':a==='unban'?'ban':a;
 function lgDraw(){const r=q('#lgR');if(!r||!LGR)return;const Q=LGQ.toLocaleLowerCase('tr-TR');
   const rows=LGR.filter(x=>(LGF==='all'||lgk(x.action)===LGF)&&(!Q||((x.target||'')+' '+(x.detail||'')).toLocaleLowerCase('tr-TR').includes(Q)));
   if(!rows.length){r.innerHTML='<p class="muted" style="margin-top:14px">Kayıt yok.</p>';return}
