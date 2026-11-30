@@ -1041,17 +1041,18 @@ async function vBulk(){const B=q('#admB');
 /* ---------- geçmiş ---------- */
 const ACT={lvlup:['⬆️','Seviye +'],lvldn:['⬇️','Seviye −'],tro:['🏆','Kupa'],gift:['🎁','Hediye'],cgift:['🌍','Toplu hediye'],msg:['💬','Mesaj'],cmsg:['🌍','Toplu mesaj'],warn:['⚠️','Uyarı'],ban:['⛔','Ban'],unban:['✅','Ban kaldırıldı'],rename:['✏️','İsim değiştirildi'],nameadd:['🚫','İsim yasaklandı'],namedel:['↩️','İsim yasağı kaldırıldı']};
 let LGF='all',LGQ='',LGR=null;
-const LGT=[['all','Tümü'],['gift','Hediye'],['ban','Ban']];
-const lgk=a=>a==='cgift'||a==='tro'||a==='lvlup'?'gift':a==='cmsg'?'msg':a==='unban'?'ban':a;
+const LGT=[['all','Tümü'],['gift','Hediye'],['ban','Ban'],['name','İsim']];
+const lgk=a=>a==='cgift'||a==='tro'||a==='lvlup'?'gift':a==='cmsg'?'msg':a==='unban'?'ban':a==='rename'||a==='nameadd'||a==='namedel'?'name':a;
 function lgDraw(){const r=q('#lgR');if(!r||!LGR)return;const Q=LGQ.toLocaleLowerCase('tr-TR');
   const rows=LGR.filter(x=>(LGF==='all'||lgk(x.action)===LGF)&&(!Q||((x.target||'')+' '+(x.detail||'')).toLocaleLowerCase('tr-TR').includes(Q)));
   if(!rows.length){r.innerHTML='<p class="muted" style="margin-top:14px">Kayıt yok.</p>';return}
   const dk=d=>new Date(d).toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric',weekday:'long'});
   let h='',last='';const by={};rows.forEach(x=>{const k=dk(x.at);by[k]=(by[k]||0)+1});
   for(const x of rows){const k=dk(x.at);if(k!==last){h+=`<div class="lgday">${esc(k)} <small>${by[k]} işlem</small></div>`;last=k}
-    const A=ACT[x.action]||['•',x.action];const tg=x.target==='*'?'🌍 Herkes':x.target||'';
+    const A=ACT[x.action]||['•',x.action];let tg=x.target==='*'?'🌍 Herkes':x.target||'';let dt=x.detail;
+    if(x.action==='rename'&&dt){const m=/^(\S+)(?: · (.*))?$/.exec(dt);if(m){tg=tg+' → '+m[1];dt=m[2]||''}}
     h+=`<div class="lg"><time>${new Date(x.at).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})}</time><div><span class="ac ${esc(x.action)}">${A[0]} ${A[1]}</span></div>
-      <div><div class="who">${esc(tg)}${x.src==='sql'?'<span class="src" title="Panelden önce SQL ile yapılmış / otomatik">SQL</span>':''}</div>${x.detail?`<div class="det">${DET(x.detail)}</div>`:''}</div></div>`}
+      <div><div class="who">${esc(tg)}${x.src==='sql'?'<span class="src" title="Panelden önce SQL ile yapılmış / otomatik">SQL</span>':''}</div>${dt?`<div class="det">${DET(dt)}</div>`:''}</div></div>`}
   r.innerHTML=h}
 async function vLog(){const B=q('#admB');B.innerHTML=`<div class="box"><h2>Geçmiş</h2><p class="sub">Şimdiye kadar yapılan tüm işlemler, gün gün ve saatiyle. <b>SQL</b> etiketliler panelden önce SQL ile yapılmış ya da otomatik olanlar.</p>
    <div class="lgbar"><div class="chips">${LGT.map(([k,t])=>`<button data-lf="${k}" aria-pressed="${LGF===k}">${t}</button>`).join('')}</div><input id="lgQ" type="text" placeholder="Oyuncu ya da metin ara" value="${esc(LGQ)}"></div>
