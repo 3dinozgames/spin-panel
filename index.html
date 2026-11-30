@@ -220,7 +220,7 @@ body.tvm header{display:none}
 .ccsnote{margin:10px 0 6px;font-size:.82em;color:#bfa77a;line-height:1.35}
 
 /* ===== Dünya modu ===== */
-.glv{display:flex;flex-direction:column;height:100vh;height:100dvh;box-sizing:border-box;padding-top:max(10px,env(safe-area-inset-top));padding-bottom:max(10px,env(safe-area-inset-bottom))}
+.glv{display:flex;flex-direction:column;height:100vh;height:100dvh;box-sizing:border-box}
 .glw{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(300px,1fr);gap:14px;margin-top:10px}
 .glL{position:relative;min-height:0;border-radius:16px;overflow:hidden;background:radial-gradient(ellipse at 50% 55%,#1b1e3a 0%,#0c0d1a 60%,#07070f 100%);border:1.5px solid rgba(150,160,255,.18)}
 .glL canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -252,6 +252,12 @@ body.tvm header{display:none}
 .gltip .gt2{display:flex;gap:6px;align-items:center;margin-top:4px}.gltip .gt2:empty{display:none}
 .gltip .gt3{margin-top:6px}.gltip .gt3 em{color:#ffcf4a;font-style:normal}
 .gltip .gt4{margin-top:4px;font-size:12px;color:#aab0dd}
+
+/* Detaylı: üst satır Basit ile aynı düzen (logo/başlık solda; saat, görünüm düğmeleri ve tam ekran sağda) */
+header.dhdr{display:block;padding:clamp(10px,1.4vw,26px) clamp(10px,1.4vw,26px) 12px}
+header.dhdr .tvh h1{margin:0}
+header.dhdr .ctl{margin-top:12px}
+header.dhdr .dst{font-size:clamp(12px,.9vw,15px)}
 </style>
 </head>
 <body>
@@ -321,8 +327,8 @@ function render(j){const t=j.totals||{},daily=j.daily||[],days=daily.map(d=>d.da
   const NEED16=!NO_RANGE&&t.active_period==null;
   const coh=(j.cohorts||[]);const avg=k=>{let a=0,b=0;coh.forEach(c=>{if(c[k]!=null){a+=c[k];b+=c.size}});return b?pct(a,b):null};
   const cell=(v,s)=>{if(v==null)return '<td class="muted">·</td>';const p=pct(v,s);return `<td style="background:rgba(${css('--heat')},${(0.08+0.8*Math.min(1,p/60)).toFixed(2)})" class="h" title="${fmt(v)} / ${fmt(s)}">${p}%</td>`};
-  $('#app').innerHTML=`<header><img class="plogo" src="${LOGO}" alt="Spin Gladiators"><h1>Panel<small>${PL} (${fmt(j.days)} gün) · ${new Date().toLocaleString('tr-TR',{hour:'2-digit',minute:'2-digit',day:'numeric',month:'short'})} itibarıyla</small></h1>
-    <div class="ctl">${modeSeg()}<div class="seg" role="group" aria-label="Hazır dönem">${[1,3,7,14,30,60,90].map(d=>`<button data-d="${d}" aria-pressed="${RG.d===d}">${d} gün</button>`).join('')}</div>
+  $('#app').innerHTML=`<header class="dhdr"><div class="tvh"><img class="plogo" src="${LOGO}" alt="Spin Gladiators"><h1>Panel</h1><span class="st dst">${PL} (${fmt(j.days)} gün) · ${new Date().toLocaleString('tr-TR',{hour:'2-digit',minute:'2-digit',day:'numeric',month:'short'})} itibarıyla</span><span class="clock" id="tvclk">${new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})}</span>${modeSeg()}<button class="btn" id="tvfs" title="Tam ekran">⛶ Tam ekran</button></div>
+    <div class="ctl"><div class="seg" role="group" aria-label="Hazır dönem">${[1,3,7,14,30,60,90].map(d=>`<button data-d="${d}" aria-pressed="${RG.d===d}">${d} gün</button>`).join('')}</div>
       <form class="rng" id="rng" aria-label="Tarih aralığı"><label class="dbox"><span>Başlangıç</span><input type="date" id="rf" value="${RF}" max="${TD}"></label><label class="dbox"><span>Bitiş</span><input type="date" id="rt" value="${RT}" max="${TD}"></label><button class="btn pri" type="submit">Uygula</button></form><button class="btn" id="ref">Yenile</button><button class="btn" id="out" title="Şifreyi bu cihazdan sil">Çıkış</button></div></header>
   <main><div class="livestrip" id="lstrip" hidden></div>${NO_RANGE?`<p class="warn">Tarih aralığı için Supabase'de <b>supabase_v14_panel.sql</b> çalıştırılmalı. Şimdilik en yakın hazır dönem gösteriliyor.</p>`:''}${NEED16?`<p class="warn">"Aktif oyuncu" ve "Giriş yapan" kartları için Supabase'de <b>supabase_v16_panel.sql</b> çalıştırılmalı.</p>`:''}
     <section class="tiles">
@@ -378,6 +384,7 @@ function render(j){const t=j.totals||{},daily=j.daily||[],days=daily.map(d=>d.da
   try{extraDraw(j)}catch(e){console.error(e)}bindMode();liveStrip();
   document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{RG={d:+b.dataset.d};saveRG();load()});
   $('#rng').onsubmit=e=>{e.preventDefault();let f=$('#rf').value,t=$('#rt').value;if(!f||!t)return;if(f>t)[f,t]=[t,f];if(t>TD)t=TD;if(f>t)f=t;RG={f,t};saveRG();load()};
+  {const fs=$('#tvfs');if(fs)fs.onclick=()=>{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else document.documentElement.requestFullscreen().catch(()=>{})};clearInterval(window.__dclk);window.__dclk=setInterval(()=>{const c=$('#tvclk');if(c&&MODE==='detail')c.textContent=new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})},10000)}
   $('#ref').onclick=load;$('#out').onclick=()=>{try{localStorage.removeItem('sgpanel.key')}catch(e){}KEY='';gate()};
 }
 
@@ -499,7 +506,7 @@ let GLB=false,GL_BUSY=false;
 async function loadGlobe(){if(!KEY)return gate();if(MODE!=='globe'||GL_BUSY)return;GL_BUSY=true;
   try{if(!GLB||!$('#glcv')){buildGlobe();GLB=true}
     const [j,r]=await Promise.all([rpc('analytics_live',{p_key:KEY}),rpc('analytics_revenue',{p_key:KEY}).catch(()=>null)]);
-    const st=$('#tvst');if(st)st.innerHTML='<i class="dot"></i> canlı';
+    const st=$('#tvst');if(st)st.innerHTML=`<i class="dot"></i>CANLI · 5 sn'de bir güncellenir · son: ${new Date().toLocaleTimeString('tr-TR')}`;
     setNum($('#g_on'),j.online);setNum($('#g_dau'),j.dau);setNum($('#g_new'),j.new);setNum($('#g_mat'),j.matches);
     let buys=[];if(r){const usd=v=>'$'+Number(v||0).toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2});setNum($('#g_rev'),Math.round(Number(r.today||0)*100)/100,usd);$('#g_reve').innerHTML=`${fmt(r.today_n||0)} satış · dün ${usd(r.y)}`;
       buys=(r.recent||[]).filter(x=>Date.now()-Date.parse(x.at)<3*36e5).map(x=>({at:x.at,k:'buy',n:x.nm||'',l:x.lv||'',cc:x.cc||'',_b:x}))}
