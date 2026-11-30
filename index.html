@@ -450,9 +450,9 @@ function glCanvasLoop(){if(!GW||MODE!=='globe')return;const cv=$('#glcv');if(!cv
   for(let i=0;i<D.length;i+=2){const p=P(D[i],D[i+1]);if(p[2]<=0)continue;const a=.25+.75*p[2];g.fillStyle=`rgba(215,225,255,${(a*.95).toFixed(2)})`;g.fillRect(p[0]-ds/2,p[1]-ds/2,ds,ds)}
   /* olay işaretleri */
   for(const q of GW.pins)q.vis=false;
-  const FALL=1.5,ats=GW.pins.map(q=>q.at).sort((a,b)=>b-a),thr=ats.length>10?ats[9]:-Infinity;
-  for(let i=GW.pins.length-1;i>=0;i--){const q=GW.pins[i],age=now-q.t0;if(age<0)continue;const kept=q.at>=thr;if(kept)q.dem=null;else if(age>=FALL&&q.dem==null)q.dem=now;
-    const fl=kept?1:Math.max(Math.max(0,1-(age-FALL)/q.life),q.dem!=null?1-(now-q.dem)/3:0);if(!kept&&age>=FALL&&fl<=0){GW.pins.splice(i,1);continue}
+  const FALL=1.5,ats=GW.pins.filter(q=>now-q.t0>=FALL).map(q=>q.at).sort((a,b)=>b-a),thr=ats.length>10?ats[9]:-Infinity;
+  for(let i=GW.pins.length-1;i>=0;i--){const q=GW.pins[i],age=now-q.t0;if(age<0)continue;const kept=age<FALL||q.at>=thr;if(kept)q.dem=null;else if(q.dem==null)q.dem=now;
+    const fl=kept?1:1-(now-q.dem)/1.5;if(!kept&&fl<=0){GW.pins.splice(i,1);continue}
     const p=P(q.la,q.lo);const col=q.col,big=q.k==='buy';
     if(age<FALL){/* kayan yıldız: kürenin dışında rastgele bir noktadan kuyruklu bir ışık süzülerek ülkeye iner */
       if(p[2]<=.05)continue;const D=R*q.dist,sx=p[0]+Math.cos(q.sa)*D,sy=p[1]+Math.sin(q.sa)*D,u=age/FALL,k=u*u*(3-2*u)*.25+u*u*.75;
@@ -464,13 +464,13 @@ function glCanvasLoop(){if(!GW||MODE!=='globe')return;const cv=$('#glcv');if(!cv
       /* kuyruktan dökülen kıvılcımlar */
       for(let s=0;s<(big?5:3);s++){const t2=Math.max(0,k-.04*(s+1)-((q.seed*(s+3))%1)*.05),ex=sx+(p[0]-sx)*t2+Math.sin(q.seed*40+s*7+age*9)*3*dpr,ey=sy+(p[1]-sy)*t2+Math.cos(q.seed*30+s*5+age*8)*3*dpr;g.globalAlpha=.7*(1-s/6);g.fillStyle=s%2?'#fff':col;g.fillRect(ex-dpr,ey-dpr,2*dpr,2*dpr)}
       g.globalAlpha=1;g.lineCap='butt';continue}
-    const a2=age-FALL;if(p[2]<=.02)continue;q.sx=p[0]/dpr;q.sy=p[1]/dpr;q.vis=p[2]>.08;if(q===GW.sel){g.strokeStyle='#fff';g.lineWidth=2*dpr;g.globalAlpha=.9;g.beginPath();g.arc(p[0],p[1],(big?13:10)*dpr,0,7);g.stroke();g.globalAlpha=1}const f=kept?Math.max(.75,1-a2/q.life):fl;
+    const a2=age-FALL;if(p[2]<=.02)continue;q.sx=p[0]/dpr;q.sy=p[1]/dpr;q.vis=p[2]>.08;if(q===GW.sel){g.strokeStyle='#fff';g.lineWidth=2*dpr;g.globalAlpha=.9;g.beginPath();g.arc(p[0],p[1],(big?13:10)*dpr,0,7);g.stroke();g.globalAlpha=1}const f=kept?1:fl;
     /* iniş anı: parlama ve büyük halka */
     if(a2<.7){const e=a2/.7;g.globalAlpha=(1-e)*p[2];g.strokeStyle='#fff';g.lineWidth=2.5*dpr*(1-e)+.5;g.beginPath();g.arc(p[0],p[1],(big?10:7)*dpr+e*(big?60:38)*dpr,0,7);g.stroke();
       const fg=g.createRadialGradient(p[0],p[1],0,p[0],p[1],(big?34:22)*dpr*(1-e*.5));fg.addColorStop(0,'rgba(255,255,255,'+(.9*(1-e))+')');fg.addColorStop(.4,col);fg.addColorStop(1,'rgba(0,0,0,0)');g.globalAlpha=(1-e)*p[2];g.fillStyle=fg;g.beginPath();g.arc(p[0],p[1],(big?34:22)*dpr,0,7);g.fill();g.globalAlpha=1}
     for(let w=0;w<(big?3:2);w++){const ph=((a2*.9+w/3)%1);g.strokeStyle=col;g.globalAlpha=(1-ph)*.75*f*p[2];g.lineWidth=(big?2.2:1.5)*dpr;g.beginPath();g.arc(p[0],p[1],(big?6:4)*dpr+ph*(big?34:20)*dpr,0,7);g.stroke()}
     g.globalAlpha=Math.min(1,.4+f)*p[2];const rr=(big?6:4)*dpr;const gg=g.createRadialGradient(p[0],p[1],0,p[0],p[1],rr*3);gg.addColorStop(0,'#fff');gg.addColorStop(.35,col);gg.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gg;g.beginPath();g.arc(p[0],p[1],rr*3,0,7);g.fill();
-    if(q.lab&&a2<q.life*.85&&p[2]>.35){g.font=`${(big?18:13)*dpr}px "Lilita One",Impact,sans-serif`;g.textAlign='center';g.fillStyle=col;g.shadowColor='rgba(0,0,0,.8)';g.shadowBlur=6*dpr;g.globalAlpha=Math.min(1,a2*2.5)*Math.min(1,.4+f)*p[2];g.fillText(q.lab,p[0],p[1]-(big?18:12)*dpr-Math.min(1,a2)*8*dpr);g.shadowBlur=0}
+    if(q.lab&&p[2]>.35){g.font=`${(big?18:13)*dpr}px "Lilita One",Impact,sans-serif`;g.textAlign='center';g.fillStyle=col;g.shadowColor='rgba(0,0,0,.8)';g.shadowBlur=6*dpr;g.globalAlpha=Math.min(1,a2*2.5)*Math.min(1,.4+f)*p[2];g.fillText(q.lab,p[0],p[1]-(big?18:12)*dpr-Math.min(1,a2)*8*dpr);g.shadowBlur=0}
     g.globalAlpha=1}
   glTipPos(cv);
   GW.raf=requestAnimationFrame(glCanvasLoop)}
@@ -514,7 +514,7 @@ async function loadGlobe(){if(!KEY)return gate();if(MODE!=='globe'||GL_BUSY)retu
     const fd=[...GW.hist.values()].sort((a,b)=>Date.parse(b.at)-Date.parse(a.at)).slice(0,100);GW.hist=new Map(fd.map(f=>[gid(f),f]));try{localStorage.setItem('sgpanel.glhist',JSON.stringify(fd))}catch(e){}
     /* küreye işle: ilk yüklemede son olaylar sessizce, sonra yeni gelenler parlayarak */
     const fresh=[];for(const f of fd){const id=gid(f);if(GW.seen.has(id))continue;GW.seen.add(id);fresh.push(f)}
-    if(GW.first){fresh.slice(0,40).forEach(f=>glPin(f,false));const b=fresh.find(f=>f.k==='buy'&&GL_CC[(f.cc||'').toUpperCase()])||fresh.find(f=>GL_CC[(f.cc||'').toUpperCase()]);if(b){const c=GL_CC[b.cc.toUpperCase()];GW.lon=c[1]*Math.PI/180;GW.lat=c[0]*Math.PI/180*.55}GW.first=false}
+    if(GW.first){fresh.slice(0,10).forEach(f=>glPin(f,false));const b=fresh.find(f=>f.k==='buy'&&GL_CC[(f.cc||'').toUpperCase()])||fresh.find(f=>GL_CC[(f.cc||'').toUpperCase()]);if(b){const c=GL_CC[b.cc.toUpperCase()];GW.lon=c[1]*Math.PI/180;GW.lat=c[0]*Math.PI/180*.55}GW.first=false}
     else{GW.qn=0;const tgt=fresh.slice().reverse().map(f=>({f,p:glPin(f,true)})).filter(x=>x.p);const pick=tgt.filter(x=>x.f.k==='buy').pop()||tgt.pop();if(pick)GW.tgt={...pick.p,t:performance.now()/1000}}
     const FE=$('#glfeed');if(FE){const st2=FE.scrollTop;FE.innerHTML=fd.length?fd.map(f=>{const nw=fresh.includes(f)&&!GW.firstPaint;return `<li class="${nw?'nw':''}${f.k==='buy'?' buy':''}"><i class="gdot" style="background:${glColor(f.k)}"></i><span class="fl" title="${f.cc?ccName(f.cc):'Ülke bilinmiyor'}">${FLAG(f.cc)}</span><span class="cn">${ccShort(f.cc)}</span>${f.k==='new'&&!f.n?'':`<span class="nk ${f.n?'':'gst'}">${f.n?NKE(f.n):'Misafir'}</span>`}${f.l&&f.k!=='lvl'?`<span class="lvp">Sv. ${+f.l|0}</span>`:''}<span class="tx">${f.k==='buy'?`💰 <b>${PKN[PKID(f._b.p)]||f._b.p||'Paket'}</b> satın aldı · <em>${BUYAMT(f._b)}</em>${f._b.refund?' <span class="rfb">İADE</span>':''}`:FTX(f)}</span><time>${ago(f.at)}</time></li>`}).join(''):'<li><span class="tx muted">Son 3 saatte olay yok.</span></li>';FE.scrollTop=st2;GW.firstPaint=true}
   }catch(e){if(badKey(e))return gate();const st=$('#tvst');if(st)st.textContent='bağlantı bekleniyor…'}finally{GL_BUSY=false}}
