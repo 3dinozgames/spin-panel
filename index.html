@@ -1148,6 +1148,21 @@ async function loadEnergy(){const el=document.getElementById('enSec');if(!el)ret
   <p class="sub" style="margin-top:10px">Enerji sistemiyle başlayan ${n(J.cohort)} oyuncunun geri dönüşü: ${[1,2,3,4,5,6,7].map(k=>`G${k} <b>${n(R[k]||0)}</b>`).join(' · ')}</p>`;
  }catch(e){el.innerHTML=`<h2>Enerji</h2><p class="err">${String(e.message||e)}</p>`}}
 {const R1=render;render=function(j){const r=R1.apply(this,arguments);try{loadEnergy()}catch(e){}return r}}
+const ECF_DEF={rg1:30,rg2:45,rg3:60,nd1:3,nd2:7,welcome:10,morning:2,firstwin:2,unl_min:30,gold_day:10000,gold_week:60000};
+const ECF_LBL=[['rg1','Yeni oyuncu dolum süresi','dk / 1 hak'],['nd1','Yeni oyuncu dönemi','gün'],['rg2','Orta dönem dolum süresi','dk / 1 hak'],['nd2','Orta dönem bitişi','gün'],['rg3','Normal dolum süresi','dk / 1 hak'],['welcome','Hoş geldin hediyesi','enerji'],['morning','Sabah hediyesi (05–12)','enerji · 0 = kapalı'],['firstwin','Günün ilk zaferi','enerji · 0 = kapalı'],['unl_min','Çark / takvim sınırsız ödülü','dakika'],['gold_day','24 saat paket altın fiyatı','altın'],['gold_week','7 gün paket altın fiyatı','altın']];
+async function loadEnergyCfg(){const host=document.getElementById('enSec');if(!host)return;let box=document.getElementById('enCfg');if(!box){box=document.createElement('div');box.id='enCfg';box.style.cssText='margin-top:14px;padding-top:12px;border-top:1px solid var(--grid)';host.appendChild(box)}
+ try{const J=await rpc('admin_energy_config',{p_key:KEY});const C=J.cfg||{},LM=J.limits||{};
+  box.innerHTML=`<h2 style="font-size:16px">Enerji ayarları</h2><p class="sub">Oyunlar bu değerleri açılışta ve 30 dakikada bir çeker; mağaza güncellemesi gerekmez. Boş bırakılan alan oyunun varsayılanını kullanır (gri yazı). Değerler izin verilen aralığın dışına çıkamaz.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin:10px 0">${ECF_LBL.map(([k,l,u])=>`<label style="display:flex;flex-direction:column;gap:3px;font-size:12.5px"><span><b>${l}</b> <span class="muted">(${u})</span></span><input type="number" data-ecf="${k}" value="${C[k]!=null?C[k]:''}" placeholder="${ECF_DEF[k]}" min="${(LM[k]||[])[0]??''}" max="${(LM[k]||[])[1]??''}" style="padding:7px 9px;border-radius:8px;border:1px solid var(--grid);background:transparent;color:inherit;font:inherit;font-size:14px"><span class="muted" style="font-size:11px">${(LM[k]||[]).join(' – ')}</span></label>`).join('')}</div>
+  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="btn" id="ecfSave">Kaydet</button><button class="btn" id="ecfReset" style="opacity:.8">Varsayılana dön</button><span class="sub" id="ecfMsg">${J.updated_at?'Son değişiklik: '+new Date(J.updated_at).toLocaleString('tr-TR'):''}</span></div>`;
+  const msg=t=>{document.getElementById('ecfMsg').textContent=t};
+  document.getElementById('ecfSave').onclick=async()=>{const o={};box.querySelectorAll('[data-ecf]').forEach(i=>{if(i.value!=='')o[i.dataset.ecf]=Number(i.value)});
+   try{await rpc('admin_energy_config',{p_key:KEY,p_cfg:o});msg('Kaydedildi ✓ — oyuncular en geç 30 dk içinde alır');setTimeout(loadEnergyCfg,1200)}catch(e){msg('Hata: '+(e.message||e))}};
+  document.getElementById('ecfReset').onclick=async()=>{try{await rpc('admin_energy_config',{p_key:KEY,p_cfg:{}});msg('Varsayılana döndü ✓');setTimeout(loadEnergyCfg,1200)}catch(e){msg('Hata: '+(e.message||e))}};
+ }catch(e){box.innerHTML=`<p class="err">Enerji ayarları: ${String(e.message||e)}</p>`}}
+
+{const R2=loadEnergy;loadEnergy=async function(){await R2.apply(this,arguments);try{await loadEnergyCfg()}catch(e){}}}
+
 </script>
 </body>
 </html>
