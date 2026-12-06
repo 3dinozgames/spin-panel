@@ -377,6 +377,7 @@ function render(j){const t=j.totals||{},daily=j.daily||[],days=daily.map(d=>d.da
       ${coh.map(c=>`<tr><td>${dayLbl(c.day)}</td><td>${fmt(c.size)}</td>${cell(c.d1,c.size)}${cell(c.d3,c.size)}${cell(c.d7,c.size)}${cell(c.d14,c.size)}${cell(c.d30,c.size)}</tr>`).join('')||'<tr><td colspan="7" class="muted">Henüz veri yok.</td></tr>'}
       </tbody></table></div></section>
     <section class="card" id="enSec"><h2>Enerji</h2><p class="sub">Yükleniyor…</p></section>
+    <section class="card" id="mmSec"><h2>Eşleşme</h2><p class="sub">Yükleniyor…</p></section>
     <section class="grid">
       <div class="card"><h2>Oyuncu hunisi</h2><p class="sub">Seçili dönemde kuranlardan kaçı bu adıma ulaştı</p><div id="c3"></div></div>
       <div class="card"><h2>Maç modları</h2><p class="sub">${PL}</p><div class="scroll"><table class="tbl"><thead><tr><th>Mod</th><th>Maç</th><th>Kazanma</th><th>Ort. süre</th></tr></thead><tbody>
@@ -1152,6 +1153,22 @@ async function loadEnergy(){const el=document.getElementById('enSec');if(!el)ret
   <p class="sub" style="margin-top:10px">Enerji sistemiyle başlayan ${n(J.cohort)} oyuncunun geri dönüşü: ${[1,2,3,4,5,6,7].map(k=>`G${k} <b>${n(R[k]||0)}</b>`).join(' · ')}</p>`;
  }catch(e){el.innerHTML=`<h2>Enerji</h2><p class="err">${String(e.message||e)}</p>`}}
 {const R1=render;render=function(j){const r=R1.apply(this,arguments);try{loadEnergy()}catch(e){}return r}}
+async function loadMM(){const el=document.getElementById('mmSec');if(!el)return;
+ try{const J=await rpc('analytics_mm',{p_key:KEY,p_days:14});const D=J.days||[];const n=v=>Number(v||0).toLocaleString('tr-TR');const sec=v=>v==null?'–':(Math.round(v/100)/10).toLocaleString('tr-TR')+' sn';
+  const tot=(J.tot_real|0)+(J.tot_bot|0),pr=tot?Math.round((J.tot_real|0)*1000/tot)/10+'%':'–';
+  const t=(v,l,e)=>`<div class="card tile"><b>${v}</b><span>${l}</span>${e?`<em>${e}</em>`:''}</div>`;
+  el.innerHTML=`<h2>Eşleşme (1'e 1 FIGHT)</h2><p class="sub">Son 14 gün · "Rakip aranıyor" ekranında gerçek oyuncu bulunma oranı ve bekleme süresi. Bulunamazsa 4–6 sn sonra rakip atanır; maça geçiş toplam 5,5–7,5 sn. Veriler 1.2.5 sürümüyle birlikte gelmeye başlar.</p>
+  <section class="tiles" style="margin:8px 0 12px">
+   ${t(pr,'Gerçek oyuncuyla eşleşme',n(J.tot_real)+' / '+n(tot)+' arama')}
+   ${t(sec(J.w_all),'Ortalama bekleme','gerçek eşleşmede '+sec(J.w_real))}
+   ${t(sec(J.w_p90),'En uzun %10','aramaların %90\'ı bundan kısa')}
+  </section>
+  <div class="scroll"><table class="tbl"><thead><tr><th>Gün</th><th>Arama</th><th>Gerçek oyuncu</th><th>Oran</th><th>Bekleme (gerçek)</th><th>Bekleme (diğer)</th></tr></thead><tbody>
+  ${D.slice().reverse().map(d=>{const a=(d.real|0)+(d.bot|0);return `<tr><td>${String(d.dd).slice(5).split('-').reverse().join('.')}</td><td>${n(a)}</td><td>${n(d.real)}</td><td>${a?Math.round(d.real*1000/a)/10+'%':'–'}</td><td>${sec(d.w_real)}</td><td>${sec(d.w_bot)}</td></tr>`}).join('')}
+  </tbody></table></div>`;
+ }catch(e){el.innerHTML=`<h2>Eşleşme</h2><p class="err">${String(e.message||e)}</p>`}}
+{const R3=render;render=function(j){const r=R3.apply(this,arguments);try{loadMM()}catch(e){}return r}}
+
 
 </script>
 </body>
