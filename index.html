@@ -384,6 +384,7 @@ function render(j){const t=j.totals||{},daily=j.daily||[],days=daily.map(d=>d.da
       ${coh.map(c=>`<tr><td>${dayLbl(c.day)}</td><td>${fmt(c.size)}</td>${cell(c.d1,c.size)}${cell(c.d3,c.size)}${cell(c.d7,c.size)}${cell(c.d14,c.size)}${cell(c.d30,c.size)}</tr>`).join('')||'<tr><td colspan="7" class="muted">Henüz veri yok.</td></tr>'}
       </tbody></table></div></section>
     <section class="card" id="enSec"><h2>Enerji</h2><p class="sub">Yükleniyor…</p></section>
+    <section class="card" id="ntSec"><h2>Bildirimler</h2><p class="sub">Yükleniyor…</p></section>
     <section class="card" id="mtSec"><h2>Maç türleri</h2><p class="sub">Yükleniyor…</p></section>
     <section class="card" id="mmSec"><h2>Eşleşme</h2><p class="sub">Yükleniyor…</p></section>
     <section class="grid">
@@ -1181,6 +1182,26 @@ async function loadEnergy(){const el=document.getElementById('enSec');if(!el)ret
   <p class="sub" style="margin-top:10px">Enerji sistemiyle başlayan ${n(J.cohort)} oyuncunun geri dönüşü: ${[1,2,3,4,5,6,7].map(k=>`G${k} <b>${n(R[k]||0)}</b>`).join(' · ')}</p>`;
  }catch(e){el.innerHTML=`<h2>Enerji</h2><p class="err">${String(e.message||e)}</p>`}}
 {const R1=render;render=function(j){const r=R1.apply(this,arguments);try{loadEnergy()}catch(e){}return r}}
+async function loadNotif(){const el=document.getElementById('ntSec');if(!el)return;
+ try{const J=await rpc('analytics_notif',{p_key:KEY,p_days:14});const n=v=>Number(v||0).toLocaleString('tr-TR');const pct=(a,b)=>b?Math.round(a*1000/b)/10+'%':'–';
+  const P=J.perm||{},dev=J.devices|0,K=J.by_kind||{},D=J.days||[];
+  const KN={en:'Enerji doldu',daily:'Günlük ödül',big:'Büyük ödül',bp:'Olimpos Bileti',season:'Sezon sonu',week:'Haftalık sıralama',quest:'Görevler',wheel:'Çark',miss7:'Seni özledik (7. gün)',miss:'Geri dön (14/30. gün)',nb:'Yeni oyuncu 2. gün',ny:'Yılbaşı','':'Eski sürüm'};
+  const t=(v,l,e)=>`<div class="card tile"><b>${v}</b><span>${l}</span>${e?`<em>${e}</em>`:''}</div>`;
+  el.innerHTML=`<h2>Bildirimler</h2><p class="sub">Son 14 gün · 1.2.8 / build 87 ile gelmeye başlar. "Kurulu bildirimi olan": oyun açıldığında telefonda bekleyen bildirim bulunan oyuncular (bildirimlerin gerçekten kurulduğunu gösterir).</p>
+  <section class="tiles" style="margin:8px 0 12px">
+   ${t(pct(P.granted||0,dev),'Bildirim izni veren',n(P.granted)+' / '+n(dev)+' cihaz · reddeden '+n(P.denied))}
+   ${t(pct(J.pend_ok,J.granted_on),'Kurulu bildirimi olan',n(J.pend_ok)+' / '+n(J.granted_on)+' (izinli ve açık)')}
+   ${t(n(J.off),'Oyunda kapatan','Ayarlar › Bildirimler kapalı')}
+   ${t(n(J.opens),'Bildirimden giriş',n(J.open_users)+' farklı oyuncu')}
+   ${t(pct(J.asked_ok,J.asked),'İzin isteği kabul',n(J.asked_ok)+' / '+n(J.asked)+' soru')}
+  </section>
+  <div class="scroll"><table class="tbl"><thead><tr><th>Bildirim türü</th><th>Basılarak giriş</th></tr></thead><tbody>
+  ${Object.keys(K).sort((a,b)=>K[b]-K[a]).map(k=>`<tr><td>${KN[k]||k}</td><td>${n(K[k])}</td></tr>`).join('')||'<tr><td colspan="2">Henüz veri yok</td></tr>'}
+  </tbody></table></div>
+  <p class="sub" style="margin-top:10px">Günlük bildirimden giriş: ${D.slice(-7).map(d=>`${String(d.dd).slice(5).split('-').reverse().join('.')} <b>${n(d.opens)}</b>`).join(' · ')}</p>`;
+ }catch(e){el.innerHTML=`<h2>Bildirimler</h2><p class="err">${String(e.message||e)}</p>`}}
+{const R1=render;render=function(j){const r=R1.apply(this,arguments);try{loadNotif()}catch(e){}return r}}
+
 async function loadMM(){const el=document.getElementById('mmSec');if(!el)return;
  try{const J=await rpc('analytics_mm',{p_key:KEY,p_days:14});const D=J.days||[];const n=v=>Number(v||0).toLocaleString('tr-TR');const sec=v=>v==null?'–':(Math.round(v/100)/10).toLocaleString('tr-TR')+' sn';
   const tot=(J.tot_real|0)+(J.tot_bot|0),pr=tot?Math.round((J.tot_real|0)*1000/tot)/10+'%':'–';
