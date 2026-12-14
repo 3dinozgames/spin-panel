@@ -892,6 +892,7 @@ const css=document.createElement('style');css.textContent=`
 #adm .msg{margin-top:14px;padding:11px 14px;border-radius:11px;font-size:15px;border:1px solid}
 #adm .msg.ok{background:rgba(67,209,138,.1);color:#7be3ad;border-color:rgba(67,209,138,.35)}
 #adm .msg.err{background:rgba(255,106,90,.1);color:#ff8f82;border-color:rgba(255,106,90,.35)}
+#adm .lgr{display:grid;grid-template-columns:minmax(150px,200px) 1fr;gap:10px 16px;align-items:center;padding:12px 0;border-bottom:1px solid rgba(232,190,110,.15)}#adm .lgr b{font-size:17px;display:block}#adm .lgr small{display:block;color:var(--tx3);font-size:13px;margin-top:2px}#adm .lgr .wr{font-weight:700;color:var(--tx1,#f3e6c8)}#adm .lgr .chips button{padding:9px 13px;font-size:14px}@media(max-width:640px){#adm .lgr{grid-template-columns:1fr}}
 #adm table{width:100%;border-collapse:collapse;font-size:15px}
 #adm th,#adm td{text-align:left;padding:10px 8px;border-bottom:1px solid rgba(232,190,110,.14);vertical-align:middle}
 #adm th{color:#d9b877;font-weight:700;font-size:12.5px;letter-spacing:.7px;text-transform:uppercase}
@@ -964,14 +965,34 @@ function gate(m){root.innerHTML=HEAD('Spin Gladiators')+`
   q('#admGo').onclick=go;q('#admK').onkeydown=e=>{if(e.key==='Enter')go()};setTimeout(()=>{const i=q('#admK');i&&i.focus()},50)}
 function bindClose(){qa('#adm [data-close]').forEach(b=>b.onclick=()=>{root.hidden=true})}
 
-const TABS=[['find','🔎','Oyuncu bul'],['gift','🎁','Hediye'],['msg','💬','Mesaj / Uyarı'],['bulk','🌍','Ülkeye toplu'],['lvl','⬆️','Seviye'],['tro','🏆','Kupa'],['names','🚫','İsimler'],['ban','⛔','Banla'],['bans','📋','Banlılar'],['log','🕘','Geçmiş']];
+const TABS=[['find','🔎','Oyuncu bul'],['gift','🎁','Hediye'],['msg','💬','Mesaj / Uyarı'],['bulk','🌍','Ülkeye toplu'],['lvl','⬆️','Seviye'],['tro','🏆','Kupa'],['names','🚫','İsimler'],['ban','⛔','Banla'],['bans','📋','Banlılar'],['bot','🎯','Maç zorlukları'],['log','🕘','Geçmiş']];
 function draw(){if(!AK)return gate();
   root.innerHTML=HEAD('Hediye · mesaj · uyarı · ban · seviye','<button class="go ghost sm" id="admOut">Çıkış</button>',`<div class="tabs">${TABS.map(([k,i,t])=>`<button data-t="${k}" aria-pressed="${TAB===k}"><i>${i}</i>${t}</button>`).join('')}</div>`)+`<div class="body" id="admB"></div>`;
   bindClose();q('#admOut').onclick=()=>{AK='';try{sessionStorage.removeItem('sgadm.key')}catch(e){}gate()};
   qa('#adm .tabs [data-t]').forEach(b=>b.onclick=()=>{TAB=b.dataset.t;draw()});
-  ({find:vFind,gift:vGift,msg:vMsg,bulk:vBulk,lvl:vLvl,tro:vTro,names:vNames,ban:vBan,bans:vBans,log:vLog})[TAB]()}
+  ({find:vFind,gift:vGift,msg:vMsg,bulk:vBulk,lvl:vLvl,tro:vTro,names:vNames,ban:vBan,bans:vBans,bot:vBot,log:vLog})[TAB]()}
 const nickField=(id,all)=>`<label for="${id}">Oyuncu adı (nick)</label><input id="${id}" type="text" placeholder="ör. Ege" value="${esc(NICK)}" autocomplete="off">${all?`<div class="note"><label style="display:inline;font-weight:500"><input type="checkbox" id="${id}All"> Herkese gönder</label> · ${all}</div>`:''}`;
 const nickVal=id=>{const all=q('#'+id+'All');if(all&&all.checked)return '*';const v=(q('#'+id).value||'').trim();NICK=v;return v};
+
+/* ---------- maç zorlukları ---------- */
+const BL=[['ve','Çok Kolay'],['e','Kolay'],['m','Orta'],['h','Zor'],['vh','Çok Zor']];
+const BLG=[['l0','Acemi','0',['%56–60','%60–64','%66–70','%72–76','%78–82']],['l1','Savaşçı','1',['%62–66','%68–72','%74–78','%80–84','%86–90']],['l2','Şampiyon','2',['%68–72','%74–78','%80–84','%86–90','%92–96']],['l3','Efsane','3',['%74–82','%80–88','%84–94','%90–98 · can +%10','%94–100 · can +%10']]];
+const BLS=[['az','Az','−4 / −8 / −12 puan'],['normal','Normal','−8 / −14 / −22 puan'],['cok','Çok','−12 / −20 / −30 puan']];
+let BP=null,BW=null,BD=3,BS='';
+async function vBot(){const B=q('#admB');B.innerHTML='<div class="box"><p class="muted">Yükleniyor…</p></div>';
+  try{const j=await call('adm_bot_get',{p_days:BD});BW=j.win||{};if(!BP){BP=Object.assign({l0:'m',l1:'m',l2:'m',l3:'m',ls:'normal'},j.preset||{});BS=JSON.stringify(BP)}}catch(e){B.innerHTML='<div class="box"></div>';out(q('#admB .box'),false,e.message);return}
+  vBotDraw()}
+function vBotDraw(){const B=q('#admB');
+  const wr=k=>{const x=BW[k];return x&&x.n?`<span class="wr">%${String(x.wr).replace('.',',')}</span> galibiyet · ${Number(x.n).toLocaleString('tr-TR')} maç`:'<span class="muted">Henüz maç yok</span>'};
+  B.innerHTML=`<div class="box"><h2>Maç zorlukları</h2><p class="sub">Her lig için bot gücünü seç. Yüzde, botun güç değerlerinin oyuncunun kendi değerlerine oranıdır (%100 = eşit güç). <b>Orta</b>, oyunun varsayılan ayarıdır. Kaydedince oyuncular oyunu bir sonraki açışlarında yeni ayarla oynar. Yalnızca iOS 1.2.0 / Android 1.3.0 ve üstünde geçerli.</p>
+    <div class="note" style="margin-bottom:6px">Galibiyet oranı: son <select id="bD" style="width:auto;display:inline-block;padding:4px 8px">${[1,3,7,14].map(d=>`<option value="${d}" ${d===BD?'selected':''}>${d} gün</option>`).join('')}</select> · bot maçları (pratik ve canlı hariç)</div>
+    ${BLG.map(([k,n,ml,pc])=>`<div class="lgr"><div><b>${n}</b><small>${wr(ml)}</small></div><div><div class="chips">${BL.map(([v,t],i)=>`<button data-bk="${k}" data-bv="${v}" aria-pressed="${BP[k]===v}" title="Bot gücü ${pc[i]}">${t}</button>`).join('')}</div><small>Bot gücü: ${pc[BL.findIndex(x=>x[0]===BP[k])]}</small></div></div>`).join('')}
+    <div class="lgr"><div><b>Yenilgiden sonra</b><small>Sıradaki rakip ne kadar kolaylaşsın (1 / 2 / 3+ yenilgi)</small></div><div><div class="chips">${BLS.map(([v,t])=>`<button data-bk="ls" data-bv="${v}" aria-pressed="${BP.ls===v}">${t}</button>`).join('')}</div><small>${BLS.find(x=>x[0]===BP.ls)[2]}</small></div></div>
+    <div class="row" style="margin-top:14px"><button class="go" id="bGo">Kaydet</button><button class="go ghost" id="bDef" style="flex:none">Hepsini Orta yap</button></div><div id="bR">${JSON.stringify(BP)!==BS?'<div class="note">Kaydedilmemiş değişiklik var.</div>':''}</div></div>`;
+  qa('#admB [data-bk]').forEach(b=>b.onclick=()=>{BP[b.dataset.bk]=b.dataset.bv;vBotDraw()});
+  q('#bD').onchange=e=>{BD=+e.target.value;vBot()};
+  q('#bDef').onclick=()=>{BP={l0:'m',l1:'m',l2:'m',l3:'m',ls:'normal'};vBotDraw()};
+  q('#bGo').onclick=async()=>{const r=q('#bR'),g=q('#bGo');g.disabled=true;try{const j=await call('adm_bot_set',{p_preset:BP});BS=JSON.stringify(BP);out(r,true,j.msg||'Kaydedildi')}catch(e){out(r,false,e.message)}g.disabled=false}}
 
 /* ---------- oyuncu bul ---------- */
 function vFind(){q('#admB').innerHTML=`<div class="box"><h2>Oyuncu bul</h2><p class="sub">İsmin bir kısmını yaz. Sonuçtan bir oyuncuya dokunup diğer sekmelerde kullanabilirsin.</p>
