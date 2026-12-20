@@ -1284,6 +1284,7 @@ async function loadMT(){const el=document.getElementById('mtSec');if(!el)return;
 </script>
 <script>/* dokunma olayları (Unity 1.2.0+: her düğme ve menü dokunuşu "tap") */
 let TP_D=7,TP_V='',TP_S='';
+const tpEsc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const TP_SCR={hero:'Gladyatör',inv:'Envanter',cos:'Görünüm',savas:'Savaş (mod seç)',shop:'Market',koy:'Köy',rank:'Sıralama',gift:'Ödüller',game:'Maç',bp:'Sezon Bileti',bp_prem:'Sezon Bileti',bp_intro:'Olimpos paywall',settings:'Ayarlar',quest:'Görevler',sheet:'Eşya kartı',lvpick:'Lig seç',mm_search:'Eşleşme arama',ba_lobby:'Büyük Arena lobisi',np_name:'İsim koyma',splash:'Açılış',res_win:'Maç sonu (galibiyet)',res_lose:'Maç sonu (yenilgi)'};
 const TP_K={'fgo':'SAVAŞ (maça başla)','#goBtn':'Alt menü SAVAŞ','tab:hero':'Alt menü Gladyatör','nav:koy':'Alt menü Köy','nav:rank':'Alt menü Sıralama','nav:shop':'Alt menü Market','#helpBtn':'Ayarlar','#rwBtn':'Hediye kutusu','#bpChip':'Sezon Bileti kartı','wrchip':'Kazanma oranı','flch':'Lig değiştir','fls':'Lig seç','svFr':'Arkadaşını davet et','rb':'Rakip Bul','#startBtn':'START'};
 const tpScr=s=>{const [a,b]=String(s||'').split('/');return (TP_SCR[a]||a||'–')+(b?' › '+(TP_SCR[b]||b):'')};
@@ -1298,11 +1299,11 @@ async function loadTaps(){const el=document.getElementById('tpSec');if(!el)retur
    <div class="chips" style="margin-top:6px">${chip('tps','','Tüm ekranlar',TP_S)}${Object.keys(scrAgg).sort((a,b)=>scrAgg[b]-scrAgg[a]).map(k=>chip('tps',k,(TP_SCR[k]||k)+' · '+n(scrAgg[k]),TP_S)).join('')}</div>
    <h3 style="margin:14px 0 6px">Düğmeler</h3>
    <div class="scroll" style="max-height:460px"><table class="tbl"><thead><tr><th>Düğme</th><th>Ekran</th><th>Dokunma</th><th>Oyuncu</th><th>Bugün</th></tr></thead><tbody>
-   ${T.map(x=>`<tr><td><b>${esc(TP_K[x.k]||x.k)}</b>${TP_K[x.k]?` <span class="muted">${esc(x.k)}</span>`:''}</td><td>${esc(tpScr(x.s))}</td><td>${n(x.n)}</td><td>${n(x.u)}</td><td>${n(x.t)}</td></tr>`).join('')||'<tr><td colspan="5" class="muted">Henüz dokunma verisi yok (Unity sürümü yayınlanınca dolar).</td></tr>'}
+   ${T.map(x=>`<tr><td><b>${tpEsc(TP_K[x.k]||x.k)}</b>${TP_K[x.k]?` <span class="muted">${tpEsc(x.k)}</span>`:''}</td><td>${tpEsc(tpScr(x.s))}</td><td>${n(x.n)}</td><td>${n(x.u)}</td><td>${n(x.t)}</td></tr>`).join('')||'<tr><td colspan="5" class="muted">Henüz dokunma verisi yok (Unity sürümü yayınlanınca dolar).</td></tr>'}
    </tbody></table></div>
    <h3 style="margin:14px 0 6px">Tüm olaylar</h3>
    <div class="scroll" style="max-height:360px"><table class="tbl"><thead><tr><th>Olay</th><th>Adet</th><th>Cihaz</th><th>Bugün</th></tr></thead><tbody>
-   ${E.map(x=>`<tr><td>${esc(x.e)}</td><td>${n(x.n)}</td><td>${n(x.u)}</td><td>${n(x.t)}</td></tr>`).join('')||'<tr><td colspan="4" class="muted">Veri yok.</td></tr>'}
+   ${E.map(x=>`<tr><td>${tpEsc(x.e)}</td><td>${n(x.n)}</td><td>${n(x.u)}</td><td>${n(x.t)}</td></tr>`).join('')||'<tr><td colspan="4" class="muted">Veri yok.</td></tr>'}
    </tbody></table></div>`;
   el.querySelectorAll('[data-tpd]').forEach(b=>b.onclick=()=>{TP_D=+b.dataset.tpd;loadTaps()});
   el.querySelectorAll('[data-tpv]').forEach(b=>b.onclick=()=>{TP_V=b.dataset.tpv;loadTaps()});
