@@ -402,6 +402,7 @@ function render(j){const t=j.totals||{},daily=j.daily||[],days=daily.map(d=>d.da
     <section class="card" id="ntSec"><h2>Bildirimler</h2><p class="sub">Yükleniyor…</p></section>
     <section class="card" id="mtSec"><h2>Maç türleri</h2><p class="sub">Yükleniyor…</p></section>
     <section class="card" id="mmSec"><h2>Eşleşme</h2><p class="sub">Yükleniyor…</p></section>
+    <section class="card" id="tpSec"><h2>Dokunmalar ve olaylar</h2><p class="sub">Yükleniyor…</p></section>
     <section class="grid">
       <div class="card"><h2>Oyuncu hunisi</h2><p class="sub">Seçili dönemde kuranlardan kaçı bu adıma ulaştı</p><div id="c3"></div></div>
       <div class="card"><h2>Maç modları</h2><p class="sub">${PL}</p><div class="scroll"><table class="tbl"><thead><tr><th>Mod</th><th>Maç</th><th>Kazanma</th><th>Ort. süre</th></tr></thead><tbody>
@@ -1280,6 +1281,34 @@ async function loadMT(){const el=document.getElementById('mtSec');if(!el)return;
 {const R4=render;render=function(j){const r=R4.apply(this,arguments);try{loadMT()}catch(e){}return r}}
 
 
+</script>
+<script>/* dokunma olayları (Unity 1.2.0+: her düğme ve menü dokunuşu "tap") */
+let TP_D=7,TP_V='',TP_S='';
+const TP_SCR={hero:'Gladyatör',inv:'Envanter',cos:'Görünüm',savas:'Savaş (mod seç)',shop:'Market',koy:'Köy',rank:'Sıralama',gift:'Ödüller',game:'Maç',bp:'Sezon Bileti',bp_prem:'Sezon Bileti',bp_intro:'Olimpos paywall',settings:'Ayarlar',quest:'Görevler',sheet:'Eşya kartı',lvpick:'Lig seç',mm_search:'Eşleşme arama',ba_lobby:'Büyük Arena lobisi',np_name:'İsim koyma',splash:'Açılış',res_win:'Maç sonu (galibiyet)',res_lose:'Maç sonu (yenilgi)'};
+const TP_K={'fgo':'SAVAŞ (maça başla)','#goBtn':'Alt menü SAVAŞ','tab:hero':'Alt menü Gladyatör','nav:koy':'Alt menü Köy','nav:rank':'Alt menü Sıralama','nav:shop':'Alt menü Market','#helpBtn':'Ayarlar','#rwBtn':'Hediye kutusu','#bpChip':'Sezon Bileti kartı','wrchip':'Kazanma oranı','flch':'Lig değiştir','fls':'Lig seç','svFr':'Arkadaşını davet et','rb':'Rakip Bul','#startBtn':'START'};
+const tpScr=s=>{const [a,b]=String(s||'').split('/');return (TP_SCR[a]||a||'–')+(b?' › '+(TP_SCR[b]||b):'')};
+async function loadTaps(){const el=document.getElementById('tpSec');if(!el)return;
+ try{const J=await rpc('analytics_taps',{p_key:KEY,p_days:TP_D,p_ver:TP_V||null});const n=v=>Number(v||0).toLocaleString('tr-TR');
+  const T=(J.taps||[]).filter(x=>!TP_S||String(x.s).split('/')[0]===TP_S),S=J.screens||[],E=J.events||[];
+  const scrAgg={};S.forEach(x=>{const k=String(x.s).split('/')[0];scrAgg[k]=(scrAgg[k]||0)+(x.n|0)});
+  const chip=(a,v,l,c)=>`<button data-${a}="${v}" aria-pressed="${c===v}">${l}</button>`;
+  el.innerHTML=`<h2>Dokunmalar ve olaylar</h2><p class="sub">Oyundaki her düğme ve menü dokunuşu (Unity 1.2.0 ve sonrası) · ${J.from} – ${J.today}</p>
+   <div class="chips">${[1,7,14,30].map(d=>chip('tpd',d,d===1?'Bugün':d+' gün',TP_D)).join('')}</div>
+   <div class="chips" style="margin-top:6px">${chip('tpv','','Tüm sürümler',TP_V)}${chip('tpv','1.2','Unity (1.2+)',TP_V)}</div>
+   <div class="chips" style="margin-top:6px">${chip('tps','','Tüm ekranlar',TP_S)}${Object.keys(scrAgg).sort((a,b)=>scrAgg[b]-scrAgg[a]).map(k=>chip('tps',k,(TP_SCR[k]||k)+' · '+n(scrAgg[k]),TP_S)).join('')}</div>
+   <h3 style="margin:14px 0 6px">Düğmeler</h3>
+   <div class="scroll" style="max-height:460px"><table class="tbl"><thead><tr><th>Düğme</th><th>Ekran</th><th>Dokunma</th><th>Oyuncu</th><th>Bugün</th></tr></thead><tbody>
+   ${T.map(x=>`<tr><td><b>${esc(TP_K[x.k]||x.k)}</b>${TP_K[x.k]?` <span class="muted">${esc(x.k)}</span>`:''}</td><td>${esc(tpScr(x.s))}</td><td>${n(x.n)}</td><td>${n(x.u)}</td><td>${n(x.t)}</td></tr>`).join('')||'<tr><td colspan="5" class="muted">Henüz dokunma verisi yok (Unity sürümü yayınlanınca dolar).</td></tr>'}
+   </tbody></table></div>
+   <h3 style="margin:14px 0 6px">Tüm olaylar</h3>
+   <div class="scroll" style="max-height:360px"><table class="tbl"><thead><tr><th>Olay</th><th>Adet</th><th>Cihaz</th><th>Bugün</th></tr></thead><tbody>
+   ${E.map(x=>`<tr><td>${esc(x.e)}</td><td>${n(x.n)}</td><td>${n(x.u)}</td><td>${n(x.t)}</td></tr>`).join('')||'<tr><td colspan="4" class="muted">Veri yok.</td></tr>'}
+   </tbody></table></div>`;
+  el.querySelectorAll('[data-tpd]').forEach(b=>b.onclick=()=>{TP_D=+b.dataset.tpd;loadTaps()});
+  el.querySelectorAll('[data-tpv]').forEach(b=>b.onclick=()=>{TP_V=b.dataset.tpv;loadTaps()});
+  el.querySelectorAll('[data-tps]').forEach(b=>b.onclick=()=>{TP_S=b.dataset.tps;loadTaps()});
+ }catch(e){el.innerHTML=`<h2>Dokunmalar ve olaylar</h2><p class="err">${String(e.message||e)}</p>`}}
+{const R9=render;render=function(j){const r=R9.apply(this,arguments);try{loadTaps()}catch(e){}return r}}
 </script>
 </body>
 </html>
