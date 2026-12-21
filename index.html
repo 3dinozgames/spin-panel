@@ -848,6 +848,7 @@ let AK='';try{AK=sessionStorage.getItem('sgadm.key')||''}catch(e){}
 let TAB='find',NICK='';
 
 const css=document.createElement('style');css.textContent=`
+#adm .dh{font-size:14px;margin:14px 0 6px;opacity:.9}#adm .dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}#adm .dfld input{width:100%}#adm .dfld small{display:block;opacity:.65;font-size:11px;margin-top:2px}#adm .dexw{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:14px}#adm table.dex{width:100%;border-collapse:collapse;font-size:12px;margin-top:4px}#adm table.dex td,#adm table.dex th{padding:3px 6px;border-bottom:1px solid rgba(255,255,255,.08);text-align:left}
 #admBtn{position:fixed;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:50;width:auto;height:auto;padding:4px;display:block;border:0;background:none;box-shadow:none;line-height:0;cursor:pointer;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6));opacity:.85;transition:opacity .15s,transform .15s}#admBtn:hover{opacity:1;transform:scale(1.1)}#admBtn[hidden]{display:none}
 #adm{position:fixed;inset:0;z-index:60;overflow:auto;color:var(--tx);-webkit-overflow-scrolling:touch;
   background:radial-gradient(1100px 420px at 50% -120px,rgba(243,207,122,.13),transparent 70%),linear-gradient(180deg,rgba(16,9,4,.95),rgba(8,5,2,.985));
@@ -997,14 +998,52 @@ const BLS=[['az','Az','−4 / −8 / −12 puan'],['normal','Normal','−8 / −
 let BP=null,BW=null,BD=3,BS='';
 async function vBot(){const B=q('#admB');B.innerHTML='<div class="box"><p class="muted">Yükleniyor…</p></div>';
   try{const j=await call('adm_bot_get',{p_days:BD});BW=j.win||{};if(!BP){BP=Object.assign({l0:'m',l1:'m',l2:'m',l3:'m',ls:'normal'},j.preset||{});BS=JSON.stringify(BP)}}catch(e){B.innerHTML='<div class="box"></div>';out(q('#admB .box'),false,e.message);return}
+  try{const j=await call('adm_duel_get',{p_days:BD});DW=j.win||{};if(!DP){DP=Object.assign({},DDEF,j.cfg||{});DS=JSON.stringify(DP)}}catch(e){DW=null}
   vBotDraw()}
+/* ---------- düello zorluğu (sıralama meydan okuması + SAVAŞ 1v1 rakipleri) ---------- */
+const DDEF={nb_lv:10,nb_lo:.8,nb_hi:.95,nb_sk:.42,nb_after:2,n_lo:.9,n_hi:1.05,n_sk:.6,after:3,st1_sk:.55,st_pw:.08,st_sk:.08,st_max:3};
+let DP=null,DW=null,DS='';
+const pc=v=>Math.round(v*100);
+function dStep(nb,ls){const c=DP;let lo=nb?c.nb_lo:c.n_lo,hi=nb?c.nb_hi:c.n_hi,sk=nb?c.nb_sk:-1;const st=Math.max(0,Math.min(c.st_max,ls-(nb?c.nb_after:c.after)+1));
+  if(st>0){if(sk<0)sk=c.st1_sk+c.st_sk;lo-=st*c.st_pw;hi-=st*c.st_pw;sk-=st*c.st_sk;lo=Math.max(.4,lo);hi=Math.max(lo+.06,hi);sk=Math.max(.15,sk)}
+  return {lo,hi,sk,st}}
+function dEx(nb){const rows=[];for(let ls=0;ls<=6;ls++){const r=dStep(nb,ls);rows.push(`<tr><td>${ls===0?'Normal':'Üst üste '+ls+' yenilgiden sonra'}</td><td>%${pc(r.lo)}–${pc(r.hi)}</td><td>${r.sk<0?'lig isabeti (en az %'+pc(DP.n_sk)+')':'%'+pc(r.sk)}</td><td>${r.st?r.st+'. kademe':'—'}</td></tr>`)}
+  return `<table class="dex"><tr><th>Durum</th><th>Rakip gücü</th><th>Rakip isabeti</th><th>Kolaylık</th></tr>${rows.join('')}</table>`}
+function vDuelHtml(){if(!DP)return '';
+  const wr=k=>{const x=DW&&DW[k];return x&&x.n?`<span class="wr">%${String(x.wr).replace('.',',')}</span> galibiyet · ${Number(x.n).toLocaleString('tr-TR')} düello · ${x.p} oyuncu`:'<span class="muted">Henüz düello yok</span>'};
+  const num=(k,lab,help,mul,step,min,max)=>`<div class="dfld"><label for="d_${k}">${lab}</label><input id="d_${k}" data-dk="${k}" data-mul="${mul}" type="number" step="${step}" min="${min}" max="${max}" value="${Math.round(DP[k]*mul*100)/100}"><small>${help}</small></div>`;
+  return `<div class="box" style="margin-top:14px"><h2>Düello zorluğu</h2><p class="sub">Sıralama meydan okuması ve SAVAŞ 1v1'de karşına çıkan oyuncu rakipleri. <b>Rakip gücü</b>, rakibin gücünün oyuncunun gücüne oranıdır (%100 = eşit). <b>Rakip isabeti</b>, rakibin ne kadar iyi oynadığıdır (yüksek = zor). Oyuncu üst üste kaybettikçe her yenilgide rakip bir kademe kolaylaşır; ilk galibiyette normale döner. Yalnızca Android 1.4.1 ve sonraki iOS sürümünde geçerli.</p>
+    <div class="note" style="margin-bottom:8px">Son ${BD} gün: <b>Yeni oyuncular (Sv.1–${DP.nb_lv})</b> ${wr('yeni')} &nbsp;·&nbsp; <b>Diğerleri</b> ${wr('diger')}</div>
+    <h3 class="dh">Yeni oyuncular</h3><div class="dgrid">
+      ${num('nb_lv','Kaçıncı seviyeye kadar','Bu seviye ve altı yeni oyuncu sayılır',1,1,0,60)}
+      ${num('nb_lo','Rakip gücü en az (%)','Varsayılan %80',100,1,40,120)}
+      ${num('nb_hi','Rakip gücü en çok (%)','Varsayılan %95',100,1,40,130)}
+      ${num('nb_sk','Rakip isabeti (%)','Varsayılan %42 · normal oyuncularda en az %60',100,1,15,90)}
+      ${num('nb_after','Kaç yenilgiden sonra kolaylaşsın','Varsayılan 2',1,1,1,6)}</div>
+    <h3 class="dh">Diğer oyuncular</h3><div class="dgrid">
+      ${num('n_lo','Rakip gücü en az (%)','Varsayılan %90',100,1,40,130)}
+      ${num('n_hi','Rakip gücü en çok (%)','Varsayılan %105',100,1,40,140)}
+      ${num('n_sk','Rakip isabeti en az (%)','Varsayılan %60',100,1,15,90)}
+      ${num('after','Kaç yenilgiden sonra kolaylaşsın','Varsayılan 3',1,1,1,6)}
+      ${num('st1_sk','İlk kolay rakibin isabeti (%)','"Yenebileceği" rakip · varsayılan %55',100,1,15,90)}</div>
+    <h3 class="dh">Her kolaylık kademesi</h3><div class="dgrid">
+      ${num('st_pw','Rakip gücü düşüşü (puan)','Varsayılan 8 puan',100,1,0,25)}
+      ${num('st_sk','Rakip isabeti düşüşü (puan)','Varsayılan 8 puan',100,1,0,25)}
+      ${num('st_max','En fazla kademe','Varsayılan 3',1,1,1,5)}</div>
+    <div class="dexw"><div><b>Yeni oyuncu örneği</b>${dEx(true)}</div><div><b>Diğer oyuncu örneği</b>${dEx(false)}</div></div>
+    <div class="row" style="margin-top:14px"><button class="go" id="dGo">Düello ayarını kaydet</button><button class="go ghost" id="dDef" style="flex:none">Varsayılana dön</button></div><div id="dR">${JSON.stringify(DP)!==DS?'<div class="note">Kaydedilmemiş değişiklik var.</div>':''}</div></div>`}
+function vDuelBind(){if(!DP)return;
+  qa('#admB [data-dk]').forEach(i=>i.onchange=()=>{const v=parseFloat(String(i.value).replace(',','.'));if(!isNaN(v)){DP[i.dataset.dk]=v/(+i.dataset.mul);vBotDraw()}});
+  q('#dDef').onclick=()=>{DP=Object.assign({},DDEF);vBotDraw()};
+  q('#dGo').onclick=async()=>{const r=q('#dR'),g=q('#dGo');g.disabled=true;try{const j=await call('adm_duel_set',{p_cfg:DP});DP=Object.assign({},DDEF,j.cfg||DP);DS=JSON.stringify(DP);vBotDraw();out(q('#dR'),true,j.msg||'Kaydedildi')}catch(e){out(r,false,e.message)}g.disabled=false}}
 function vBotDraw(){const B=q('#admB');
   const wr=k=>{const x=BW[k];return x&&x.n?`<span class="wr">%${String(x.wr).replace('.',',')}</span> galibiyet · ${Number(x.n).toLocaleString('tr-TR')} maç`:'<span class="muted">Henüz maç yok</span>'};
   B.innerHTML=`<div class="box"><h2>Maç zorlukları</h2><p class="sub">Her lig için bot gücünü seç. Yüzde, botun güç değerlerinin oyuncunun kendi değerlerine oranıdır (%100 = eşit güç). <b>Orta</b>, oyunun varsayılan ayarıdır. Kaydedince oyuncular oyunu bir sonraki açışlarında yeni ayarla oynar. Yalnızca iOS 1.2.0 / Android 1.3.0 ve üstünde geçerli.</p>
     <div class="note" style="margin-bottom:6px">Galibiyet oranı: son <select id="bD" style="width:auto;display:inline-block;padding:4px 8px">${[1,3,7,14].map(d=>`<option value="${d}" ${d===BD?'selected':''}>${d} gün</option>`).join('')}</select> · bot maçları (pratik ve canlı hariç)</div>
     ${BLG.map(([k,n,ml,pc])=>`<div class="lgr"><div><b>${n}</b><small>${wr(ml)}</small></div><div><div class="chips">${BL.map(([v,t],i)=>`<button data-bk="${k}" data-bv="${v}" aria-pressed="${BP[k]===v}" title="Bot gücü ${pc[i]}">${t}</button>`).join('')}</div><small>Bot gücü: ${pc[BL.findIndex(x=>x[0]===BP[k])]}</small></div></div>`).join('')}
     <div class="lgr"><div><b>Yenilgiden sonra</b><small>Sıradaki rakip ne kadar kolaylaşsın (1 / 2 / 3+ yenilgi)</small></div><div><div class="chips">${BLS.map(([v,t])=>`<button data-bk="ls" data-bv="${v}" aria-pressed="${BP.ls===v}">${t}</button>`).join('')}</div><small>${BLS.find(x=>x[0]===BP.ls)[2]}</small></div></div>
-    <div class="row" style="margin-top:14px"><button class="go" id="bGo">Kaydet</button><button class="go ghost" id="bDef" style="flex:none">Hepsini Orta yap</button></div><div id="bR">${JSON.stringify(BP)!==BS?'<div class="note">Kaydedilmemiş değişiklik var.</div>':''}</div></div>`;
+    <div class="row" style="margin-top:14px"><button class="go" id="bGo">Kaydet</button><button class="go ghost" id="bDef" style="flex:none">Hepsini Orta yap</button></div><div id="bR">${JSON.stringify(BP)!==BS?'<div class="note">Kaydedilmemiş değişiklik var.</div>':''}</div></div>`+vDuelHtml();
+  vDuelBind();
   qa('#admB [data-bk]').forEach(b=>b.onclick=()=>{BP[b.dataset.bk]=b.dataset.bv;vBotDraw()});
   q('#bD').onchange=e=>{BD=+e.target.value;vBot()};
   q('#bDef').onclick=()=>{BP={l0:'m',l1:'m',l2:'m',l3:'m',ls:'normal'};vBotDraw()};
