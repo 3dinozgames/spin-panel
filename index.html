@@ -399,6 +399,7 @@ function render(j){const t=j.totals||{},daily=j.daily||[],days=daily.map(d=>d.da
       <tr><td><b>Ortalama</b></td><td>${fmt(coh.reduce((a,c)=>a+c.size,0))}</td>${['d1','d3','d7','d14','d30'].map(k=>{const v=avg(k);return v==null?'<td class="muted">·</td>':`<td class="h"><b>${v}%</b></td>`}).join('')}</tr>
       ${coh.map(c=>`<tr><td>${dayLbl(c.day)}</td><td>${fmt(c.size)}</td>${cell(c.d1,c.size)}${cell(c.d3,c.size)}${cell(c.d7,c.size)}${cell(c.d14,c.size)}${cell(c.d30,c.size)}</tr>`).join('')||'<tr><td colspan="7" class="muted">Henüz veri yok.</td></tr>'}
       </tbody></table></div></section>
+    <section class="card" id="obSec"><h2>Yeni oyuncu adımları</h2><p class="sub">Yükleniyor…</p></section>
     <section class="card" id="ntSec"><h2>Bildirimler</h2><p class="sub">Yükleniyor…</p></section>
     <section class="card" id="mtSec"><h2>Maç türleri</h2><p class="sub">Yükleniyor…</p></section>
     <section class="card" id="mmSec"><h2>Eşleşme</h2><p class="sub">Yükleniyor…</p></section>
@@ -1317,6 +1318,26 @@ async function loadMM(){const el=document.getElementById('mmSec');if(!el)return;
   ${D.slice().reverse().map(d=>{const a=(d.real|0)+(d.bot|0);return `<tr><td>${String(d.dd).slice(5).split('-').reverse().join('.')}</td><td>${n(a)}</td><td>${n(d.real)}</td><td>${a?Math.round(d.real*1000/a)/10+'%':'–'}</td><td>${sec(d.w_real)}</td><td>${sec(d.w_bot)}</td></tr>`}).join('')}
   </tbody></table></div>`;
  }catch(e){el.innerHTML=`<h2>Eşleşme</h2><p class="err">${String(e.message||e)}</p>`}}
+/* yeni oyuncunun ilk adımları: isim → gladyatör → ilk 3 ödüllü maç → yetenekler → kendi isteğiyle 4. maç */
+const OBS=[['name','İsim ekranını gördü'],['pick','Gladyatör seçme ekranına geçti'],['start','"Arenaya gir"e bastı'],['m1s','1. maça girdi'],['joy','Joystick eğitimini yaptı'],['m1','1. maçı bitirdi'],['e1','Silahı kuşandı'],['m2','2. maçı bitirdi'],['e2','Zırhı kuşandı'],['m3','3. maçı bitirdi'],['sk','3 yeteneğini geliştirdi'],['m4','Kendi isteğiyle yeni maça girdi']];
+let OB_PF='all';
+async function loadOB(){const el=document.getElementById('obSec');if(!el)return;const{f,t}=rgDates();
+ try{const J=await rpc('analytics_ob',{p_key:KEY,p_from:f,p_to:t});
+  const draw=()=>{const P=(J.pf||{})[OB_PF]||{},g=k=>((P[k]||{}).n)||0,f0=g('name');
+   const tm=v=>v==null?'–':v<90?Math.round(v)+' sn':Math.round(v/60)+' dk';
+   const pc=(a,b)=>b?String(Math.round(a*1000/b)/10).replace('.',',')+'%':'–';
+   let prev=null,worst=null;const rows=OBS.map(([k,l])=>{const n=g(k),lost=prev==null?0:Math.max(0,prev-n),lp=prev?lost/prev:0;const r={k,l,n,lost,lp,prev,t:(P[k]||{}).t};if(prev!=null&&lost>0&&(!worst||lost>worst.lost))worst=r;prev=n;return r});
+   el.innerHTML=`<h2>Yeni oyuncu adımları</h2><p class="sub">Seçili dönemde oyunu ilk kez açan telefonlar · kaçı hangi adıma ulaştı. Her telefon her adımda bir kez sayılır. iOS 1.2.1 / Android 1.4.5 sürümüyle gelmeye başlar.</p>
+   <div class="seg" role="group" aria-label="Platform" style="margin:8px 0 10px;width:fit-content;display:inline-flex">${[['all','Tümü'],['ios','iOS'],['android','Android']].map(([k,l])=>`<button data-obpf="${k}" class="${k===OB_PF?'on':''}" aria-pressed="${k===OB_PF}">${l}</button>`).join('')}</div>
+   ${f0?`${worst?`<p style="margin:0 0 10px">En çok kayıp: <b>${worst.l}</b> adımından önce ${fmt(worst.lost)} oyuncu ayrıldı (${pc(worst.lost,worst.prev)}).</p>`:''}
+   <div class="scroll"><table class="tbl"><thead><tr><th>Adım</th><th>Oyuncu</th><th>Ulaşan</th><th>Buraya gelmeden ayrılan</th><th>Geçen süre (ortanca)</th></tr></thead><tbody>
+   ${rows.map((r,i)=>`<tr><td>${i+1}. ${r.l}</td><td><b>${fmt(r.n)}</b></td><td>${pc(r.n,f0)}</td><td${worst===r?' style="color:var(--s2);font-weight:700"':''}>${i?(r.lost?fmt(r.lost)+' · '+pc(r.lost,r.prev):'0'):'–'}</td><td>${i?tm(r.t):'–'}</td></tr>`).join('')}
+   </tbody></table></div>`:'<p class="muted">Henüz veri yok. Yeni sürüm yayına çıkınca burası dolmaya başlar.</p>'}
+   ${J.auth?`<p class="sub" style="margin-top:10px">Giriş penceresini gören telefon: <b>${fmt(J.auth)}</b> (eski hesabına dönen oyuncular dahil, platform ayrımı yok)</p>`:''}`;
+   el.querySelectorAll('[data-obpf]').forEach(b=>b.onclick=()=>{OB_PF=b.dataset.obpf;draw()})};
+  draw();
+ }catch(e){el.innerHTML=`<h2>Yeni oyuncu adımları</h2><p class="err">${String(e.message||e)}</p>`}}
+{const R9=render;render=function(j){const r=R9.apply(this,arguments);try{loadOB()}catch(e){}return r}}
 {const R3=render;render=function(j){const r=R3.apply(this,arguments);try{loadMM()}catch(e){}return r}}
 async function loadMT(){const el=document.getElementById('mtSec');if(!el)return;
  try{const J=await rpc('analytics_modes',{p_key:KEY,p_days:14});const M=J.modes||[],D=J.days||[];const n=v=>Number(v||0).toLocaleString('tr-TR');
